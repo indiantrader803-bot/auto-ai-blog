@@ -1,7 +1,21 @@
 module.exports = {
   apps: [
     {
-      name: "smartmag-main-blog",
+      name: "smartmag-corporate-3d",
+      cwd: "/var/www/thesmartmag/corporate",
+      script: "npm",
+      args: "start",
+      env: {
+        NODE_ENV: "production",
+        PORT: 3000,
+      },
+      instances: 1,
+      autorestart: true,
+      watch: false,
+      max_memory_restart: "2G",
+    },
+    {
+      name: "smartmag-blog",
       cwd: "/var/www/thesmartmag/blog",
       script: "npm",
       args: "start",

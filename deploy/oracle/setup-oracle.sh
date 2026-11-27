@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# TheSmartMag Automated Oracle Cloud Multi-Site Setup Script
-# Runs on Ubuntu 22.04 / 24.04 LTS (Ampere A1 or x86_64)
+# TheSmartMag Strategy 2: Complete Subdomain Separation Setup Script
+# Runs on Ubuntu 22.04 / 24.04 LTS (Oracle Cloud Ampere A1 or x86_64)
 # ==============================================================================
 
 set -e
 
 echo "=========================================================="
-echo "🚀 Starting TheSmartMag Oracle Cloud Multi-Site Setup"
+echo "🚀 Starting TheSmartMag Strategy 2 Multi-Site Setup"
 echo "=========================================================="
 
 # 1. Update system packages
@@ -38,16 +38,17 @@ sudo ufw allow 80/tcp || true
 sudo ufw allow 443/tcp || true
 sudo ufw --force enable || true
 
-# Oracle Cloud iptables flush to ensure external traffic reaches Nginx
+# Oracle Cloud iptables rules to ensure external traffic reaches Nginx
 sudo iptables -I INPUT 6 -m state --state NEW -p tcp --dport 80 -j ACCEPT || true
 sudo iptables -I INPUT 6 -m state --state NEW -p tcp --dport 443 -j ACCEPT || true
 sudo netfilter-persistent save || true
 
-# 6. Create Multi-Site Directory Layout under /var/www/thesmartmag
-echo "📁 Setting up /var/www/thesmartmag multi-site directories..."
-sudo mkdir -p /var/www/thesmartmag/blog
-sudo mkdir -p /var/www/thesmartmag/store
-sudo mkdir -p /var/www/thesmartmag/travel
+# 6. Create 4 Distinct Directories under /var/www/thesmartmag
+echo "📁 Setting up 4 distinct directories for Strategy 2..."
+sudo mkdir -p /var/www/thesmartmag/corporate  # thesmartmag.com (Port 3000)
+sudo mkdir -p /var/www/thesmartmag/blog       # blog.thesmartmag.com (Port 3001)
+sudo mkdir -p /var/www/thesmartmag/store      # store.thesmartmag.com (Port 3002)
+sudo mkdir -p /var/www/thesmartmag/travel     # travel.thesmartmag.com (Port 3003)
 sudo chown -R $USER:$USER /var/www/thesmartmag
 
 # 7. Setup Nginx Configuration
@@ -65,14 +66,14 @@ sudo systemctl reload nginx
 sudo systemctl enable nginx
 
 echo "=========================================================="
-echo "🎉 Setup Complete!"
-echo "Next Steps:"
-echo "1. Clone or copy your site folders into:"
-echo "   - /var/www/thesmartmag/blog   (Port 3001)"
-echo "   - /var/www/thesmartmag/store  (Port 3002)"
-echo "   - /var/www/thesmartmag/travel (Port 3003)"
-echo "2. Copy .env to each folder, run 'npm install' and 'npm run build'"
-echo "3. Run 'pm2 start deploy/oracle/ecosystem.config.js' and 'pm2 startup'"
-echo "4. Obtain free SSL certificates by running:"
-echo "   sudo certbot --nginx -d thesmartmag.com -d www.thesmartmag.com -d store.thesmartmag.com -d travel.thesmartmag.com"
+echo "🎉 Strategy 2 Setup Complete!"
+echo "Directories configured:"
+echo "  1. /var/www/thesmartmag/corporate -> thesmartmag.com (Port 3000)"
+echo "  2. /var/www/thesmartmag/blog      -> blog.thesmartmag.com (Port 3001)"
+echo "  3. /var/www/thesmartmag/store     -> store.thesmartmag.com (Port 3002)"
+echo "  4. /var/www/thesmartmag/travel    -> travel.thesmartmag.com (Port 3003)"
+echo ""
+echo "Next steps:"
+echo "1. Run: pm2 start deploy/oracle/ecosystem.config.js"
+echo "2. Run: sudo certbot --nginx -d thesmartmag.com -d www.thesmartmag.com -d blog.thesmartmag.com -d store.thesmartmag.com -d travel.thesmartmag.com"
 echo "=========================================================="
