@@ -23,6 +23,7 @@
     "@prisma/client": "^5.19.0",
     "@shopify/storefront-api-client": "^2.0.1",
     "@tailwindcss/typography": "^0.5.20",
+    "@types/three": "^0.187.0",
     "clsx": "^2.1.1",
     "date-fns": "^3.6.0",
     "lucide-react": "^0.439.0",
@@ -36,7 +37,8 @@
     "remark-gfm": "^4.0.0",
     "rss-parser": "^3.13.0",
     "slugify": "^1.6.6",
-    "tailwind-merge": "^2.5.2"
+    "tailwind-merge": "^2.5.2",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@types/node": "^20.16.5",
