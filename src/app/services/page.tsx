@@ -14,7 +14,8 @@ import {
   CheckCircle2,
   Server,
   Layers,
-  ArrowRight
+  ArrowRight,
+  Wrench
 } from 'lucide-react';
 
 export const metadata: Metadata = {
@@ -27,6 +28,25 @@ export const metadata: Metadata = {
 
 export default function ServicesPage() {
   const services = [
+    {
+      id: 'tools',
+      title: 'SmartMag AI Hub & Tools',
+      subdomain: 'tools.thesmartmag.com',
+      badge: 'Cloud AI Suite',
+      badgeColor: 'border-cyan-500/30 text-cyan-300 bg-cyan-500/10',
+      icon: Wrench,
+      iconColor: 'text-cyan-400 bg-cyan-500/10 border-cyan-500/20',
+      description: 'Unified commercial AI workspace featuring 8 real cloud AI tools for documents, creative writing, image processing, spreadsheets, audio transcription, trading intelligence, and automation.',
+      features: [
+        '8 production cloud AI productivity tools',
+        'Instant trial execution with credit wallet system',
+        'Multi-currency Razorpay billing in INR, USD, EUR, GBP',
+        'Full Light & Dark theme responsive workspace'
+      ],
+      link: 'https://tools.thesmartmag.com',
+      localLink: 'https://tools.thesmartmag.com',
+      cta: 'Explore AI Tools'
+    },
     {
       id: 'trade',
       title: 'Smart Trade Desk',

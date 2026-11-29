@@ -21,7 +21,8 @@ import {
   Boxes,
   Zap,
   ChevronRight,
-  Server
+  Server,
+  Wrench
 } from 'lucide-react';
 import * as THREE from 'three';
 
@@ -206,11 +207,15 @@ export default function Corporate3DPortal() {
           </Link>
 
           {/* Navigation */}
-          <nav className="hidden lg:flex items-center gap-7 text-sm font-medium">
+          <nav className="hidden lg:flex items-center gap-6 text-sm font-medium">
             <Link href="/services" className="text-slate-300 hover:text-cyan-400 transition-colors flex items-center gap-1.5">
               <Boxes className="w-4 h-4 text-cyan-400" />
               <span>All Services</span>
             </Link>
+            <a href="https://tools.thesmartmag.com" target="_blank" rel="noreferrer" className="text-slate-300 hover:text-cyan-400 transition-colors flex items-center gap-1.5">
+              <Wrench className="w-4 h-4 text-cyan-400" />
+              <span>AI Tools</span>
+            </a>
             <Link href="/trade" className="text-slate-300 hover:text-emerald-400 transition-colors flex items-center gap-1.5">
               <TrendingUp className="w-4 h-4 text-emerald-400" />
               <span>Smart Trade</span>
@@ -294,6 +299,39 @@ export default function Corporate3DPortal() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {/* Card 0: AI Hub & Tools */}
+            <div className="bg-[#0b1020]/75 backdrop-blur-2xl p-8 rounded-3xl border border-cyan-500/40 hover:border-cyan-400/80 hover:-translate-y-2 hover:shadow-[0_30px_60px_-15px_rgba(6,182,212,0.35)] transition-all relative overflow-hidden group">
+              <div className="flex items-center justify-between mb-6">
+                <div className="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 group-hover:scale-110 transition-transform">
+                  <Wrench className="w-6 h-6" />
+                </div>
+                <span className="text-[11px] font-mono px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/30 flex items-center gap-1">
+                  <Sparkles className="w-3 h-3 text-cyan-400" />
+                  8 SAAS TOOLS
+                </span>
+              </div>
+              <h3 className="font-bold text-2xl text-white mb-2 group-hover:text-cyan-300 transition-colors">
+                SmartMag AI Hub
+              </h3>
+              <p className="text-sm font-mono text-cyan-400 mb-4">tools.thesmartmag.com</p>
+              <p className="text-sm text-slate-300 leading-relaxed mb-6">
+                Cloud AI productivity suite: AI PDF Assistant, Writing Studio, Image Studio, Spreadsheet Analyst, Audio Assistant, Trading Intelligence, YouTube Automation, and Business Automation.
+              </p>
+              <div className="space-y-2 mb-8 text-xs font-mono text-slate-400">
+                <div className="flex items-center gap-2"><Check className="w-3.5 h-3.5 text-cyan-400" /> Instant Free Cloud Trial Processing</div>
+                <div className="flex items-center gap-2"><Check className="w-3.5 h-3.5 text-cyan-400" /> Razorpay Multi-Currency Credit Billing</div>
+              </div>
+              <a
+                href="https://tools.thesmartmag.com"
+                target="_blank"
+                rel="noreferrer"
+                className="w-full py-3.5 px-4 rounded-xl font-mono text-xs font-bold uppercase tracking-wider bg-gradient-to-r from-cyan-500/20 to-indigo-500/20 hover:from-cyan-500 hover:to-indigo-600 hover:text-white border border-cyan-500/40 hover:border-cyan-300 flex items-center justify-center gap-2 transition-all text-cyan-300 shadow-lg shadow-cyan-500/15"
+              >
+                <span>Launch AI Tools</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </a>
+            </div>
+
             {/* Card 1: Trade */}
             <div className="bg-[#0b1020]/75 backdrop-blur-2xl p-8 rounded-3xl border border-emerald-500/30 hover:border-emerald-400/60 hover:-translate-y-2 hover:shadow-[0_30px_60px_-15px_rgba(16,185,129,0.25)] transition-all relative overflow-hidden group">
               <div className="flex items-center justify-between mb-6">
