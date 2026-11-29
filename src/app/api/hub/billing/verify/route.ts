@@ -8,11 +8,7 @@ export const dynamic = "force-dynamic";
 
 export async function POST(req: NextRequest) {
   try {
-    const user = await getCurrentUser();
-    if (!user) {
-      return NextResponse.json({ error: "Unauthorized", success: false }, { status: 401 });
-    }
-
+    const sessionUser = await getCurrentUser();
     const keySecret = process.env.RAZORPAY_KEY_SECRET || "17GRpxDPg31ZHVyCg6psMoLW";
     const body = await req.json().catch(() => ({}));
     const { razorpay_order_id, razorpay_payment_id, razorpay_signature, itemType, itemId, creditsToAdd } = body;
@@ -56,9 +52,14 @@ export async function POST(req: NextRequest) {
       });
     }
 
-    // 4. Grant Credits or Activate Subscription
+    // 4. Resolve Target User to Credit
+    const targetUserId = sessionUser?.id || orderRecord?.userId;
+    if (!targetUserId) {
+      return NextResponse.json({ error: "Unable to associate payment with a user.", success: false }, { status: 400 });
+    }
+
     const creditsGranted = Number(creditsToAdd) || 100;
-    const updatedWallet = await addCredits(user.id, creditsGranted, "TOPUP_PURCHASE", razorpay_payment_id);
+    const updatedWallet = await addCredits(targetUserId, creditsGranted, "TOPUP_PURCHASE", razorpay_payment_id);
 
     return NextResponse.json({
       success: true,
