@@ -92,46 +92,6 @@ export default function ModernMotionBlog({ articles }: ModernMotionBlogProps) {
       {/* Main Container */}
       <main className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
 
-        {/* Hero Banner Header */}
-        <div className="relative rounded-3xl p-6 sm:p-10 border border-white/10 bg-gradient-to-br from-[#0c1322]/90 via-[#0a0f1d]/90 to-[#040711]/90 backdrop-blur-2xl shadow-2xl overflow-hidden">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
-          
-          <div className="relative z-10 max-w-3xl space-y-4">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-cyan-500/10 text-cyan-400 border border-cyan-500/30">
-              <span className="w-2 h-2 rounded-full bg-cyan-400 animate-ping" />
-              Kinetic Editorial Archive
-            </div>
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight font-display">
-              The Architecture of <span className="bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400 bg-clip-text text-transparent">Intelligence</span>
-            </h1>
-            <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-              Autonomous, peer-reviewed engineering deep-dives, algorithmic finance models, distributed systems, and real-time tech telemetry. Written with surgical rigor.
-            </p>
-          </div>
-
-          {/* Category Filter Pills */}
-          <div className="relative z-10 mt-8 flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none border-t border-white/10 pt-6">
-            {categories.map((cat) => (
-              <button
-                key={cat.slug}
-                onClick={() => setActiveCategory(cat.slug)}
-                className={`px-4 py-2 rounded-xl text-xs font-mono font-bold transition-all shrink-0 flex items-center gap-2 ${
-                  activeCategory === cat.slug
-                    ? 'bg-gradient-to-r from-cyan-500 to-blue-500 text-black shadow-lg shadow-cyan-500/25 scale-105'
-                    : 'bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 hover:border-white/20'
-                }`}
-              >
-                <span>{cat.name}</span>
-                <span className={`px-1.5 py-0.5 rounded-md text-[10px] ${
-                  activeCategory === cat.slug ? 'bg-black/20 text-black' : 'bg-white/10 text-slate-400'
-                }`}>
-                  {cat.count}
-                </span>
-              </button>
-            ))}
-          </div>
-        </div>
-
         {/* Lead Featured Story (Kinetic Bento Showcase) */}
         {heroArticle && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
