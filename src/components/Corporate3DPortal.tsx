@@ -299,7 +299,7 @@ export default function Corporate3DPortal() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {/* Card 0: AI Hub & Tools */}
+            {/* Card 1: AI Tools */}
             <div className="bg-[#0b1020]/75 backdrop-blur-2xl p-8 rounded-3xl border border-cyan-500/40 hover:border-cyan-400/80 hover:-translate-y-2 hover:shadow-[0_30px_60px_-15px_rgba(6,182,212,0.35)] transition-all relative overflow-hidden group">
               <div className="flex items-center justify-between mb-6">
                 <div className="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 group-hover:scale-110 transition-transform">
@@ -332,7 +332,7 @@ export default function Corporate3DPortal() {
               </a>
             </div>
 
-            {/* Card 1: Trade */}
+            {/* Card 2: Trade Desk */}
             <div className="bg-[#0b1020]/75 backdrop-blur-2xl p-8 rounded-3xl border border-emerald-500/30 hover:border-emerald-400/60 hover:-translate-y-2 hover:shadow-[0_30px_60px_-15px_rgba(16,185,129,0.25)] transition-all relative overflow-hidden group">
               <div className="flex items-center justify-between mb-6">
                 <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 group-hover:scale-110 transition-transform">
@@ -360,38 +360,6 @@ export default function Corporate3DPortal() {
                 className="w-full py-3.5 px-4 rounded-xl font-mono text-xs font-bold uppercase tracking-wider bg-emerald-500/15 hover:bg-emerald-500 hover:text-black border border-emerald-500/30 hover:border-emerald-400 flex items-center justify-center gap-2 transition-all text-emerald-300 shadow-lg shadow-emerald-500/10"
               >
                 <span>Launch Trade Portal</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </a>
-            </div>
-
-            {/* Card 2: Business */}
-            <div className="bg-[#0b1020]/75 backdrop-blur-2xl p-8 rounded-3xl border border-amber-500/30 hover:border-amber-400/60 hover:-translate-y-2 hover:shadow-[0_30px_60px_-15px_rgba(245,158,11,0.25)] transition-all relative overflow-hidden group">
-              <div className="flex items-center justify-between mb-6">
-                <div className="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 group-hover:scale-110 transition-transform">
-                  <Briefcase className="w-6 h-6" />
-                </div>
-                <span className="text-[11px] font-mono px-3 py-1 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/30">
-                  ENTERPRISE
-                </span>
-              </div>
-              <h3 className="font-bold text-2xl text-white mb-2 group-hover:text-amber-300 transition-colors">
-                Smart Business & B2B
-              </h3>
-              <p className="text-sm font-mono text-amber-400 mb-4">business.thesmartmag.com</p>
-              <p className="text-sm text-slate-300 leading-relaxed mb-6">
-                Enterprise B2B growth agency, autonomous multi-agent AI system architecture, programmatic ad tech monetization, and digital scaling.
-              </p>
-              <div className="space-y-2 mb-8 text-xs font-mono text-slate-400">
-                <div className="flex items-center gap-2"><Check className="w-3.5 h-3.5 text-amber-400" /> Custom Multi-Agent AI Pipelines</div>
-                <div className="flex items-center gap-2"><Check className="w-3.5 h-3.5 text-amber-400" /> Programmatic Media Revenue Optimization</div>
-              </div>
-              <a
-                href="https://business.thesmartmag.com"
-                target="_blank"
-                rel="noreferrer"
-                className="w-full py-3.5 px-4 rounded-xl font-mono text-xs font-bold uppercase tracking-wider bg-amber-500/15 hover:bg-amber-500 hover:text-black border border-amber-500/30 hover:border-amber-400 flex items-center justify-center gap-2 transition-all text-amber-300 shadow-lg shadow-amber-500/10"
-              >
-                <span>Explore Business Portal</span>
                 <ArrowUpRight className="w-4 h-4" />
               </a>
             </div>
