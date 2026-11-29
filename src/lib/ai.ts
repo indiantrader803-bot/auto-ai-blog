@@ -79,7 +79,7 @@ CORE EDITORIAL MISSION:
      * Informative ## and ### headings.
      * Markdown comparison tables with real metrics (Latency, Fees, Specs, Drawdowns).
      * Actionable callout blocks using blockquotes ("> [!NOTE]" or "> **Insider Takeaway:**").
-     * Code blocks, bulleted breakdowns, or tactical checklists.
+     * DO NOT generate fake/mock programming code snippets, pipeline configuration JSONs, or synthetic server drivers for non-coding topics (such as music, celebrities, lifestyle, travel, entertainment, news, movies, or general consumer tech). Real code blocks should ONLY be included if the article is explicitly an engineering or programming tutorial.
      * An engaging, doubt-busting 4-to-6 question FAQ.
 
 4. Always return ONLY valid JSON matching the exact schema without backticks or markdown wrappers outside the JSON.`;
@@ -111,7 +111,7 @@ Required Structural Blueprint:
 4. The Deep-Dive Architecture / Strategy:
    - Clear explanations with concrete numbers, trade-offs, and timelines.
    - A detailed Markdown Comparison Table or Benchmark Matrix.
-   - Practical walkthrough, code/config snippet, or step-by-step blueprint.
+   - Practical walkthrough, tactical checklist, or step-by-step blueprint (NEVER insert fake/synthetic code blocks unless topic is explicitly coding/programming).
 5. "From the Trenches" Case Study / Stress Test: A practical real-world scenario or stress-test.
 6. The Hidden Traps & Pitfalls: Candid, experienced warnings from the field.
 7. Future Verdict & Actionable Takeaways: Definitive summary and what to do next.

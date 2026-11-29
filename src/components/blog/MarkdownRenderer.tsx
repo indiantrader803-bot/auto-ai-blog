@@ -103,6 +103,19 @@ export default function MarkdownRenderer({ content }: MarkdownRendererProps) {
           },
           code({ node, className, children, ...props }) {
             const match = /language-(\w+)/.exec(className || "");
+            const codeStr = String(children || "");
+
+            // Hide synthetic/inauthentic pipelineConfig and mock infrastructure code blocks
+            if (
+              codeStr.includes("pipelineConfig") ||
+              codeStr.includes("Production pipeline configuration") ||
+              codeStr.includes("concurrencyLimit") ||
+              codeStr.includes("backoffFactor") ||
+              codeStr.includes("sampleRate: 1.0")
+            ) {
+              return null;
+            }
+
             return match ? (
               <pre className="my-6 p-4 rounded-xl bg-slate-950 text-slate-100 overflow-x-auto text-sm border border-slate-800">
                 <code className={className} {...props}>
