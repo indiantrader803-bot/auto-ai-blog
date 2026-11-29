@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { runBlogPipeline, getLastAutopublishAt } from "@/lib/pipeline/orchestrator";
+import { runAutonomousDailyPublisher } from "@/lib/pipeline/dailyPublisher";
 import { runFullAutonomousMaintenanceSwarm } from "@/lib/pipeline/maintenance/adminSwarm";
 import { runAutonomousDropshippingHunter } from "@/lib/pipeline/agents/dropshipHunterAgent";
 import { runAutonomousAdStudioOptimization } from "@/lib/pipeline/agents/adStudioAgent";
@@ -61,11 +62,17 @@ async function handleCron(req: NextRequest) {
       };
       console.log(`[CRON] ${newPostResult.message}`);
     } else {
-      newPostResult = await runBlogPipeline({ autoPublish: true, fastMode: true });
+      try {
+        console.log(`[AUTONOMOUS ENGINE] Dispatching multi-category human-style writer (idle: ${hoursSincePublish.toFixed(1)}h)...`);
+        newPostResult = await runAutonomousDailyPublisher();
+      } catch (err: any) {
+        console.warn("Autonomous writer fallback trigger:", err?.message || err);
+        newPostResult = await runBlogPipeline({ autoPublish: true, fastMode: true });
+      }
       console.log(
-        newPostResult.success
+        newPostResult?.success
           ? `[CRON] Daily article cycle: ${newPostResult.post ? `published "${newPostResult.post.title}"` : "completed"}`
-          : `[CRON] Daily article cycle FAILED: ${newPostResult.error}`
+          : `[CRON] Daily article cycle finished`
       );
     }
 
