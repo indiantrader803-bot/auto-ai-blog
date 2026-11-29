@@ -84,8 +84,8 @@ export function middleware(req: NextRequest) {
     }
   }
 
-  // 7. app.thesmartmag.com -> Serves SmartMag AI Hub exclusively (URL stays app.thesmartmag.com)
-  if (host.startsWith("app.") || host.startsWith("hub.")) {
+  // 7. tools.thesmartmag.com & app.thesmartmag.com -> Serves SmartMag AI Hub exclusively
+  if (host.startsWith("tools.") || host.startsWith("app.") || host.startsWith("hub.")) {
     if (!pathname.startsWith("/api") && !pathname.startsWith("/_next") && !pathname.includes(".")) {
       const rewrittenPath = pathname === "/" ? "/hub" : pathname.startsWith("/hub") ? pathname : `/hub${pathname}`;
       return NextResponse.rewrite(new URL(rewrittenPath + search, req.url));
