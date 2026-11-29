@@ -589,3 +589,48 @@ Recommended next engineering change is not to paste all modules into the live bl
 - Razorpay webhooks: https://razorpay.com/docs/webhooks/
 - Prisma transactions: https://www.prisma.io/docs/orm/prisma-client/queries/transactions
 - PostgreSQL transaction isolation: https://www.postgresql.org/docs/current/transaction-iso.html
+
+
+## 17. Broad-audience product strategy (product-selection update)
+
+The hub should optimize for recurring, everyday usefulness rather than simply maximizing the number of AI demos. The intended audiences are students, office workers, freelancers, creators, small businesses and professionals. No tool can be guaranteed to attract millions of users; validate demand with real usage, retention and paid-conversion data.
+
+### Recommended eight-product portfolio
+
+Keep the three existing specialist products and prioritize five broadly useful products:
+
+| Module key | Product | Broad user problems solved |
+|---|---|---|
+| pdf | AI PDF Assistant | Chat with documents, summarize, translate, extract tables and answers |
+| writing | AI Writing Studio | Emails, reports, rewriting, applications, articles, cover letters and resume drafting |
+| image | AI Image Studio | Image editing, background removal, resizing, upscaling and creator assets |
+| spreadsheet | AI Spreadsheet Analyst | Explain spreadsheets, clean data, generate formulas, summarize tables and create charts |
+| audio | AI Audio Assistant | Transcription, translation, meeting notes, action items and summaries |
+| trading | Trading Intelligence AI | Market news context, chart explanations and trading journals |
+| youtube | YouTube Automation AI | Scripts, storyboards, voice/video production workflow |
+| business | Business Automation AI | Customer support, document workflows, lead summaries and task automation |
+
+Presentation creation should initially be a feature inside Writing Studio (exporting PPTX when supported), not a separate product. Resume and ATS tools should also be features inside Writing Studio. This avoids splitting a broad audience across too many thin products.
+
+### Product principles
+
+1. Solve a clearly stated user task in a few steps; avoid a generic "chat with AI" wrapper as the entire product.
+2. Give users a useful preview before charging where provider cost allows; show the exact credit cost before every paid action.
+3. Offer free, rate-limited samples or daily starter credits with abuse controls, then charge for exports, longer files, batch processing and premium models.
+4. Provide clear output formats: PDF, DOCX, XLSX, PPTX, CSV, TXT, audio and image as appropriate.
+5. Support mobile layouts, accessible controls, multiple languages where quality is acceptable, and clear privacy/deletion controls for uploaded files.
+6. Never claim guaranteed trading profits, guaranteed ATS success, or perfect AI accuracy. Provide appropriate disclaimers and encourage human review.
+7. Measure task completion, repeat use, week-4 retention, paid conversion, refund rate, inference cost and gross margin by tool. Retire or improve tools with weak repeat use.
+
+### Launch order
+
+1. AI PDF Assistant — broad demand and a straightforward first workflow.
+2. AI Writing Studio — frequent repeat use across students and professionals.
+3. AI Spreadsheet Analyst — useful to office workers, freelancers and business owners.
+4. AI Audio Assistant — meeting/transcription workflows with clear per-minute metering.
+5. AI Image Studio — creator and small-business workflows; control inference cost with previews and quotas.
+6. Integrate the existing Trading, YouTube and Business modules after their provider costs and task quality are measured.
+
+### Validation before scaling
+
+Run a limited beta and interview users from each audience. Track which specific task brings users back and which output they are willing to pay to export or process at scale. Do not assume broad audience size equals willingness to pay. Pricing must reflect provider cost, storage, worker time, payment fees, support and refunds.
