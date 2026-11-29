@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { ArrowLeft, CheckCircle2, ShieldCheck, Zap, CreditCard } from "lucide-react";
+import { ArrowLeft, CheckCircle2, ShieldCheck, Zap, CreditCard, Sun, Moon } from "lucide-react";
 
 declare global {
   interface Window {
@@ -28,6 +28,32 @@ export default function HubPricingPage() {
   const [loading, setLoading] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [isDark, setIsDark] = useState<boolean>(true);
+
+  useEffect(() => {
+    const isDarkMode =
+      localStorage.theme === "dark" ||
+      (!("theme" in localStorage) &&
+        window.matchMedia("(prefers-color-scheme: dark)").matches);
+    setIsDark(isDarkMode);
+    if (isDarkMode) {
+      document.documentElement.classList.add("dark");
+    } else {
+      document.documentElement.classList.remove("dark");
+    }
+  }, []);
+
+  const toggleTheme = () => {
+    if (isDark) {
+      document.documentElement.classList.remove("dark");
+      localStorage.theme = "light";
+      setIsDark(false);
+    } else {
+      document.documentElement.classList.add("dark");
+      localStorage.theme = "dark";
+      setIsDark(true);
+    }
+  };
 
   const handlePurchase = async (type: "SUBSCRIPTION" | "CREDIT_PACK", item: any) => {
     setLoading(item.id);
@@ -114,57 +140,77 @@ export default function HubPricingPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#070b14] text-slate-100 font-sans selection:bg-cyan-500 selection:text-black">
+    <div className="min-h-screen bg-slate-50 dark:bg-[#070b14] text-slate-900 dark:text-slate-100 font-sans transition-colors duration-300 selection:bg-cyan-500 selection:text-black">
       {/* Top Navbar */}
-      <header className="sticky top-0 z-50 backdrop-blur-xl bg-[#070b14]/80 border-b border-white/10 px-4 sm:px-8 py-4">
+      <header className="sticky top-0 z-50 backdrop-blur-xl bg-white/80 dark:bg-[#070b14]/80 border-b border-slate-200 dark:border-white/10 px-4 sm:px-8 py-3.5 transition-colors">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <Link
             href="/hub"
-            className="flex items-center gap-2 text-xs font-mono font-bold text-slate-300 hover:text-white transition-colors"
+            className="flex items-center gap-2 text-xs font-mono font-bold text-slate-700 dark:text-slate-300 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Back to AI Hub</span>
           </Link>
 
-          <div className="flex items-center gap-2 text-xs font-mono text-cyan-400">
-            <ShieldCheck className="w-4 h-4" />
-            <span>256-Bit Razorpay Protected</span>
+          <div className="flex items-center gap-3">
+            <button
+              onClick={toggleTheme}
+              aria-label="Toggle Color Theme"
+              className="p-2 sm:px-3 sm:py-1.5 rounded-xl text-xs font-mono font-bold bg-slate-100 hover:bg-slate-200 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 transition-colors flex items-center gap-1.5"
+            >
+              {isDark ? (
+                <>
+                  <Sun className="w-4 h-4 text-amber-400" />
+                  <span className="hidden md:inline">Light</span>
+                </>
+              ) : (
+                <>
+                  <Moon className="w-4 h-4 text-indigo-600" />
+                  <span className="hidden md:inline">Dark</span>
+                </>
+              )}
+            </button>
+
+            <div className="flex items-center gap-1.5 text-xs font-mono text-cyan-600 dark:text-cyan-400">
+              <ShieldCheck className="w-4 h-4" />
+              <span>Razorpay Secured</span>
+            </div>
           </div>
         </div>
       </header>
 
       {/* Main Pricing Container */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-8 py-16 space-y-16">
+      <main className="max-w-7xl mx-auto px-4 sm:px-8 py-14 space-y-14">
         {/* Header */}
-        <div className="text-center max-w-2xl mx-auto space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-white/5 border border-white/10 text-cyan-400">
+        <div className="text-center max-w-2xl mx-auto space-y-3">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-cyan-100 dark:bg-white/5 border border-cyan-200 dark:border-white/10 text-cyan-800 dark:text-cyan-400">
             <CreditCard className="w-3.5 h-3.5" />
-            <span>Flexible Credit Billing in INR (₹)</span>
+            <span>Credit Packs &amp; Subscriptions in INR (₹)</span>
           </div>
-          <h1 className="text-3xl sm:text-5xl font-black text-white tracking-tight">
+          <h1 className="text-3xl sm:text-5xl font-black text-slate-900 dark:text-white tracking-tight">
             Plans &amp; Instant Top-Ups
           </h1>
-          <p className="text-sm text-slate-400">
-            Choose a recurring monthly subscription with priority cloud access or purchase one-time credit packs as you go.
+          <p className="text-sm text-slate-600 dark:text-slate-400">
+            Choose a recurring monthly subscription with priority cloud access or purchase one-time credit packs that never expire.
           </p>
         </div>
 
         {/* Notices */}
         {successMsg && (
-          <div className="max-w-md mx-auto p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-mono text-center">
+          <div className="max-w-md mx-auto p-4 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/30 text-emerald-800 dark:text-emerald-300 text-xs font-mono text-center">
             {successMsg}
           </div>
         )}
         {errorMsg && (
-          <div className="max-w-md mx-auto p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs font-mono text-center">
+          <div className="max-w-md mx-auto p-4 rounded-xl bg-rose-50 dark:bg-rose-500/10 border border-rose-200 dark:border-rose-500/30 text-rose-800 dark:text-rose-300 text-xs font-mono text-center">
             {errorMsg}
           </div>
         )}
 
         {/* Subscriptions Grid */}
         <div className="space-y-6">
-          <h2 className="text-xl font-bold text-white font-mono flex items-center gap-2">
-            <Zap className="w-5 h-5 text-cyan-400" />
+          <h2 className="text-xl font-bold text-slate-900 dark:text-white font-mono flex items-center gap-2">
+            <Zap className="w-5 h-5 text-cyan-500 dark:text-cyan-400" />
             <span>Monthly Subscriptions (Recurring Credits)</span>
           </h2>
 
@@ -174,8 +220,8 @@ export default function HubPricingPage() {
                 key={plan.id}
                 className={`rounded-2xl p-6 border flex flex-col justify-between relative ${
                   plan.popular
-                    ? "bg-gradient-to-b from-cyan-950/40 to-[#070b14] border-cyan-400 shadow-xl shadow-cyan-500/10 scale-[1.02]"
-                    : "bg-white/[0.03] border-white/10"
+                    ? "bg-gradient-to-b from-cyan-50 to-white dark:from-cyan-950/40 dark:to-[#070b14] border-cyan-500 dark:border-cyan-400 shadow-xl shadow-cyan-500/10 scale-[1.02]"
+                    : "bg-white dark:bg-white/[0.03] border-slate-200 dark:border-white/10"
                 }`}
               >
                 {plan.popular && (
@@ -185,22 +231,22 @@ export default function HubPricingPage() {
                 )}
 
                 <div className="space-y-4">
-                  <h3 className="text-lg font-bold text-white">{plan.name}</h3>
+                  <h3 className="text-lg font-bold text-slate-900 dark:text-white">{plan.name}</h3>
                   <div className="flex items-baseline gap-1 font-mono">
-                    <span className="text-3xl font-black text-white">₹{plan.priceInr}</span>
-                    <span className="text-xs text-slate-400">/ {plan.period}</span>
+                    <span className="text-3xl font-black text-slate-900 dark:text-white">₹{plan.priceInr}</span>
+                    <span className="text-xs text-slate-500 dark:text-slate-400">/ {plan.period}</span>
                   </div>
-                  <div className="px-3 py-1.5 rounded-xl bg-cyan-500/10 text-cyan-400 text-xs font-mono font-bold">
+                  <div className="px-3 py-1.5 rounded-xl bg-cyan-100 dark:bg-cyan-500/10 text-cyan-800 dark:text-cyan-400 text-xs font-mono font-bold">
                     {plan.credits} Credits / month
                   </div>
-                  <p className="text-xs text-slate-400">{plan.desc}</p>
+                  <p className="text-xs text-slate-600 dark:text-slate-400">{plan.desc}</p>
                 </div>
 
-                <div className="pt-6 mt-6 border-t border-white/10">
+                <div className="pt-6 mt-6 border-t border-slate-100 dark:border-white/10">
                   <button
                     onClick={() => handlePurchase("SUBSCRIPTION", plan)}
                     disabled={loading === plan.id}
-                    className="w-full py-2.5 rounded-xl text-xs font-mono font-bold uppercase tracking-wider text-black bg-gradient-to-r from-cyan-400 to-blue-400 hover:from-cyan-300 hover:to-blue-300 transition-all disabled:opacity-50"
+                    className="w-full py-2.5 rounded-xl text-xs font-mono font-bold uppercase tracking-wider text-black bg-gradient-to-r from-cyan-400 to-blue-400 hover:from-cyan-300 hover:to-blue-300 transition-all disabled:opacity-50 shadow-md shadow-cyan-500/20"
                   >
                     {loading === plan.id ? "Opening Gateway..." : `Subscribe ₹${plan.priceInr}`}
                   </button>
@@ -211,9 +257,9 @@ export default function HubPricingPage() {
         </div>
 
         {/* Credit Packs Grid */}
-        <div className="space-y-6 pt-8 border-t border-white/5">
-          <h2 className="text-xl font-bold text-white font-mono flex items-center gap-2">
-            <CreditCard className="w-5 h-5 text-indigo-400" />
+        <div className="space-y-6 pt-8 border-t border-slate-200 dark:border-white/5">
+          <h2 className="text-xl font-bold text-slate-900 dark:text-white font-mono flex items-center gap-2">
+            <CreditCard className="w-5 h-5 text-indigo-500 dark:text-indigo-400" />
             <span>One-Time Credit Top-Up Packs (Never Expire)</span>
           </h2>
 
@@ -221,20 +267,20 @@ export default function HubPricingPage() {
             {CREDIT_PACKS.map((pack) => (
               <div
                 key={pack.id}
-                className="rounded-2xl p-6 bg-white/[0.03] border border-white/10 flex flex-col justify-between space-y-4"
+                className="rounded-2xl p-6 bg-white dark:bg-white/[0.03] border border-slate-200 dark:border-white/10 flex flex-col justify-between space-y-4"
               >
                 <div>
-                  <h3 className="text-base font-bold text-white">{pack.name}</h3>
-                  <div className="text-2xl font-black text-cyan-400 font-mono mt-1">
-                    {pack.credits} <span className="text-xs text-slate-400">Credits</span>
+                  <h3 className="text-base font-bold text-slate-900 dark:text-white">{pack.name}</h3>
+                  <div className="text-2xl font-black text-cyan-600 dark:text-cyan-400 font-mono mt-1">
+                    {pack.credits} <span className="text-xs text-slate-500 dark:text-slate-400">Credits</span>
                   </div>
-                  <p className="text-sm font-bold text-slate-300 font-mono mt-2">₹{pack.priceInr}</p>
+                  <p className="text-sm font-bold text-slate-700 dark:text-slate-300 font-mono mt-2">₹{pack.priceInr}</p>
                 </div>
 
                 <button
                   onClick={() => handlePurchase("CREDIT_PACK", pack)}
                   disabled={loading === pack.id}
-                  className="w-full py-2 rounded-xl text-xs font-mono font-bold uppercase tracking-wider text-white bg-white/10 hover:bg-white/20 transition-all disabled:opacity-50"
+                  className="w-full py-2 rounded-xl text-xs font-mono font-bold uppercase tracking-wider text-slate-900 dark:text-white bg-slate-100 hover:bg-slate-200 dark:bg-white/10 dark:hover:bg-white/20 transition-all disabled:opacity-50"
                 >
                   {loading === pack.id ? "Opening Gateway..." : `Top Up ₹${pack.priceInr}`}
                 </button>

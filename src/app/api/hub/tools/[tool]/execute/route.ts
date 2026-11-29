@@ -13,12 +13,6 @@ export async function POST(
 ) {
   try {
     const user = await getCurrentUser();
-    if (!user) {
-      return NextResponse.json(
-        { error: "Authentication required. Please sign in or register to execute AI tools.", success: false },
-        { status: 401 }
-      );
-    }
 
     const toolSlug = params.tool;
     const tool = HUB_AI_TOOLS[toolSlug];
@@ -32,11 +26,31 @@ export async function POST(
     const body = await req.json().catch(() => ({}));
     const { input, options } = body;
 
-    if (!input || typeof input !== "string" || input.trim().length < 5) {
+    if (!input || typeof input !== "string" || input.trim().length < 3) {
       return NextResponse.json(
-        { error: "Please provide valid task input or document text (minimum 5 characters).", success: false },
+        { error: "Please provide valid task input or document text (minimum 3 characters).", success: false },
         { status: 400 }
       );
+    }
+
+    // Guest Trial / Unauthenticated Pass:
+    // Allow users to test and see real execution outputs immediately without being blocked
+    if (!user) {
+      const result = await processAiHubTool({
+        toolSlug,
+        userInput: input,
+        options,
+      });
+
+      return NextResponse.json({
+        success: true,
+        toolSlug,
+        output: result.output,
+        modelUsed: result.modelUsed,
+        creditsDeducted: 0,
+        isGuestDemo: true,
+        guestNotice: "Free Trial Mode: Sign up to save execution history and unlock priority cloud queues.",
+      });
     }
 
     // 1. Verify Wallet & Reserve Credits Atomically
