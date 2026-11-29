@@ -113,28 +113,20 @@ export default async function MotionBlogPortal() {
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
         
-        {/* Top Header & Breadcrumb */}
+        {/* Top Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-6">
           <div>
-            <div className="flex items-center gap-2 text-xs font-mono text-cyan-400 mb-2">
-              <Link href="https://thesmartmag.com" className="hover:text-white transition-colors">TheSmartMag</Link>
-              <ChevronRight className="w-3.5 h-3.5 text-slate-600" />
-              <span className="text-white">Blog Portal</span>
-              <span className="px-2 py-0.5 rounded-full bg-cyan-500/10 text-cyan-300 text-[10px] border border-cyan-500/30">
-                16-Hour Autonomous Review
-              </span>
-            </div>
-            <h1 className="text-3xl sm:text-4xl font-extrabold font-display tracking-tight text-white">
+            <h1 className="text-3xl sm:text-5xl font-extrabold font-display tracking-tight text-white mb-2">
               The Smart Blog
             </h1>
-            <p className="text-sm text-slate-400 mt-1 max-w-2xl">
-              Independent journalism, deep-dives into artificial intelligence, algorithmic trading models, hardware reviews, and global technology shifts.
+            <p className="text-sm sm:text-base text-slate-300 max-w-2xl leading-relaxed">
+              In-depth research on artificial intelligence, algorithmic trading models, software engineering, and global technology shifts.
             </p>
           </div>
 
           <div className="flex items-center gap-3">
-            <span className="text-xs font-mono text-slate-400 bg-white/5 px-3 py-2 rounded-xl border border-white/10">
-              {allArticles.length} Verified Articles Published
+            <span className="text-xs font-mono text-cyan-400 bg-white/5 px-3.5 py-2 rounded-xl border border-white/10">
+              {allArticles.length} Published Articles
             </span>
           </div>
         </div>
