@@ -452,7 +452,7 @@ I am your autonomous research agent for frontier Artificial Intelligence, softwa
                 ? "bg-gradient-to-r from-sky-500 via-indigo-600 to-emerald-500 shadow-sky-500/40 hover:shadow-sky-500/70 border-sky-300/60"
                 : "bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 shadow-indigo-500/50 hover:shadow-indigo-500/80 border-indigo-400/40"
             }`}
-            aria-label={activeMode === "TRAVEL" ? "Open Travel AI Concierge" : "Open Blog AI Voice Assistant"}
+            aria-label={activeMode === "TRAVEL" ? "Open Travel AI Concierge" : activeMode === "STORE" ? "Open Store AI Concierge" : "Open AI Voice Assistant"}
           >
             <span className="relative flex h-3 w-3">
               <span className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${
@@ -465,7 +465,7 @@ I am your autonomous research agent for frontier Artificial Intelligence, softwa
 
             <div className="flex items-center gap-2 font-black text-xs uppercase tracking-wider">
               <Mic className="w-4 h-4 text-amber-300 animate-bounce" />
-              <span>{activeMode === "STORE" ? "🛍️ Store AI Concierge" : activeMode === "TRAVEL" ? "✈️ Travel AI Concierge" : "🎙️ Blog AI Voice"}</span>
+              <span>{activeMode === "STORE" ? "🛍️ Store AI Concierge" : activeMode === "TRAVEL" ? "✈️ Travel AI Concierge" : "🎙️ AI VOICE"}</span>
             </div>
 
             <span className={`px-2 py-0.5 rounded-full font-black text-[9px] uppercase shadow-xs ${
