@@ -1,15 +1,13 @@
 import type { Metadata } from "next";
-import FullBlogMagazineView from "@/components/blog/FullBlogMagazineView";
+import MotionBlogPortal from "@/components/blog/MotionBlogPortal";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 60;
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://thesmartmag.com";
-
 export const metadata: Metadata = {
-  title: "Blog: AI, Tech, Trading & Travel Deep-Dives | TheSmartMag",
+  title: "The Smart Blog | AI, Technology, Trading & Future Systems",
   description:
-    "Browse all TheSmartMag articles: artificial intelligence breakthroughs, algorithmic trading & prop firm analysis, software engineering, and luxury travel guides.",
+    "Explore in-depth technology journalism, artificial intelligence breakthroughs, trading analysis, and emerging digital innovations.",
   alternates: {
     canonical: `https://blog.thesmartmag.com`,
   },
@@ -17,5 +15,5 @@ export const metadata: Metadata = {
 };
 
 export default function BlogIndexPage() {
-  return <FullBlogMagazineView />;
+  return <MotionBlogPortal />;
 }

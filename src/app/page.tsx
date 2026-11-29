@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { headers } from 'next/headers';
 import Corporate3DPortal from '@/components/Corporate3DPortal';
-import FullBlogMagazineView from '@/components/blog/FullBlogMagazineView';
+import MotionBlogPortal from '@/components/blog/MotionBlogPortal';
 
 export const revalidate = 60;
 
@@ -11,7 +11,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
   if (host.startsWith('blog.')) {
     return {
-      title: 'The Smart Blog | AI, Tech, Trading & Future Systems',
+      title: 'The Smart Blog | AI, Technology, Trading & Future Systems',
       description:
         'In-depth technology journalism, artificial intelligence breakthroughs, trading analysis, and emerging digital innovations.',
       alternates: {
@@ -34,9 +34,9 @@ export default async function HomePage() {
   const headersList = headers();
   const host = headersList.get('host') || '';
 
-  // If accessed directly via blog.thesmartmag.com, render the full Blog & Article feed immediately
+  // If accessed directly via blog.thesmartmag.com, render the dedicated MotionSites Blog Portal immediately
   if (host.startsWith('blog.')) {
-    return <FullBlogMagazineView />;
+    return <MotionBlogPortal />;
   }
 
   // Otherwise on thesmartmag.com, render the MotionSites 3D Interactive Corporate Portal
