@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { getAllCatalogArticles } from "@/lib/content/articles";
 import { DESTINATIONS_DATA } from "@/lib/travel/destinationsData";
 import { APPLE_PRODUCTS } from "@/data/appleData";
+import { HUB_AI_TOOLS } from "@/lib/hub/toolDefinitions";
 
 export const dynamic = "force-dynamic";
 
@@ -92,6 +93,28 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8,
   }));
 
+  // Tools Subdomain Entries (tools.thesmartmag.com & all 8 AI Tools)
+  const aiToolsEntries: MetadataRoute.Sitemap = [
+    {
+      url: "https://tools.thesmartmag.com",
+      lastModified: new Date(),
+      changeFrequency: "daily",
+      priority: 0.98,
+    },
+    {
+      url: "https://tools.thesmartmag.com/pricing",
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    ...Object.values(HUB_AI_TOOLS).map((tool) => ({
+      url: `https://tools.thesmartmag.com/tools/${tool.slug}`,
+      lastModified: new Date(),
+      changeFrequency: "daily" as const,
+      priority: 0.95,
+    })),
+  ];
+
   // Static Pages (Strictly canonical to thesmartmag.com, no duplicate subdomains)
   const staticPages: MetadataRoute.Sitemap = [
     {
@@ -102,6 +125,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${baseUrl}/blog`,
+      lastModified: new Date(),
+      changeFrequency: "daily",
+      priority: 0.95,
+    },
+    {
+      url: `${baseUrl}/hub`,
       lastModified: new Date(),
       changeFrequency: "daily",
       priority: 0.95,
@@ -182,6 +211,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "daily",
       priority: 0.95,
     },
+    {
+      url: `${baseUrl}/trade`,
+      lastModified: new Date(),
+      changeFrequency: "daily",
+      priority: 0.95,
+    },
+    {
+      url: `${baseUrl}/business`,
+      lastModified: new Date(),
+      changeFrequency: "daily",
+      priority: 0.95,
+    },
     
     {
       url: `${baseUrl}/best-ai-tools`,
@@ -246,5 +287,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.88,
   }));
 
-  return [...staticPages, ...travelEntries, ...categoryEntries, ...postEntries];
+  return [...staticPages, ...aiToolsEntries, ...travelEntries, ...categoryEntries, ...postEntries];
 }
