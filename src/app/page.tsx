@@ -1,17 +1,44 @@
 import type { Metadata } from 'next';
+import { headers } from 'next/headers';
 import Corporate3DPortal from '@/components/Corporate3DPortal';
+import FullBlogMagazineView from '@/components/blog/FullBlogMagazineView';
 
 export const revalidate = 60;
 
-export const metadata: Metadata = {
-  title: 'The Smart Mag | Autonomous Media, Commerce & Trading Ecosystem',
-  description:
-    'The Smart Mag is an autonomous digital ecosystem spanning quantitative perpetual trading, enterprise AI B2B systems, technology journalism, curated dropshipping, and global travel bookings.',
-  alternates: {
-    canonical: 'https://thesmartmag.com',
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const headersList = headers();
+  const host = headersList.get('host') || '';
 
-export default function HomePage() {
+  if (host.startsWith('blog.')) {
+    return {
+      title: 'The Smart Blog | AI, Tech, Trading & Future Systems',
+      description:
+        'In-depth technology journalism, artificial intelligence breakthroughs, trading analysis, and emerging digital innovations.',
+      alternates: {
+        canonical: 'https://blog.thesmartmag.com',
+      },
+    };
+  }
+
+  return {
+    title: 'The Smart Mag | Autonomous Media, Commerce & Trading Ecosystem',
+    description:
+      'The Smart Mag is an autonomous digital ecosystem spanning quantitative perpetual trading, enterprise AI B2B systems, technology journalism, curated dropshipping, and global travel bookings.',
+    alternates: {
+      canonical: 'https://thesmartmag.com',
+    },
+  };
+}
+
+export default async function HomePage() {
+  const headersList = headers();
+  const host = headersList.get('host') || '';
+
+  // If accessed directly via blog.thesmartmag.com, render the full Blog & Article feed immediately
+  if (host.startsWith('blog.')) {
+    return <FullBlogMagazineView />;
+  }
+
+  // Otherwise on thesmartmag.com, render the MotionSites 3D Interactive Corporate Portal
   return <Corporate3DPortal />;
 }
