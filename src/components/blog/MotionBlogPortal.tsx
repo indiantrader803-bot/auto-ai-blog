@@ -23,6 +23,7 @@ import AdBanner from "@/components/monetization/AdBanner";
 import MonetagBanner from "@/components/ads/MonetagBanner";
 import AmazonAffiliateShowcase from "@/components/monetization/AmazonAffiliateShowcase";
 import BehindTheLensSection from "@/components/blog/BehindTheLensSection";
+import ArticleImage from "@/components/blog/ArticleImage";
 
 interface ArticleItem {
   slug: string;
@@ -163,18 +164,12 @@ export default async function MotionBlogPortal() {
               className="lg:col-span-7 group rounded-3xl overflow-hidden bg-[#0b1020]/80 border border-white/10 hover:border-cyan-400/40 transition-all flex flex-col justify-between shadow-2xl relative"
             >
               <div className="aspect-[16/10] w-full overflow-hidden relative bg-slate-900">
-                {heroArticle.featuredImage ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={heroArticle.featuredImage}
-                    alt={heroArticle.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                  />
-                ) : (
-                  <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-cyan-900/30 to-purple-900/30">
-                    <Newspaper className="w-12 h-12 text-cyan-400/60" />
-                  </div>
-                )}
+                <ArticleImage
+                  src={heroArticle.featuredImage}
+                  alt={heroArticle.title}
+                  priority
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#040711] via-[#040711]/40 to-transparent" />
                 
                 <div className="absolute top-4 left-4">
@@ -219,18 +214,11 @@ export default async function MotionBlogPortal() {
                   className="group rounded-2xl p-4 bg-[#0b1020]/70 hover:bg-[#101730] border border-white/10 hover:border-cyan-400/40 transition-all flex gap-4 items-center"
                 >
                   <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-xl overflow-hidden shrink-0 bg-slate-900 relative">
-                    {art.featuredImage ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
-                        src={art.featuredImage}
-                        alt={art.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center bg-cyan-950/40">
-                        <Newspaper className="w-6 h-6 text-cyan-400/50" />
-                      </div>
-                    )}
+                    <ArticleImage
+                      src={art.featuredImage}
+                      alt={art.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
                   </div>
 
                   <div className="space-y-1.5 min-w-0 flex-1">
@@ -285,19 +273,12 @@ export default async function MotionBlogPortal() {
               >
                 <div>
                   <div className="aspect-[16/9] w-full overflow-hidden bg-slate-900 relative">
-                    {art.featuredImage ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
-                        src={art.featuredImage}
-                        alt={art.title}
-                        loading="lazy"
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-cyan-900/20 to-purple-900/20">
-                        <Newspaper className="w-8 h-8 text-cyan-400/50" />
-                      </div>
-                    )}
+                    <ArticleImage
+                      src={art.featuredImage}
+                      alt={art.title}
+                      loading="lazy"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
                     {art.category?.name && (
                       <span className="absolute top-3 left-3 px-2.5 py-1 rounded-md text-[10px] font-mono font-bold uppercase tracking-wider bg-black/70 backdrop-blur-md text-cyan-300 border border-white/10">
                         {art.category.name}

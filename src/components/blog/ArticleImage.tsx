@@ -74,7 +74,7 @@ const TOPIC_PHOTO_POOLS: Record<string, string[]> = {
   ],
 };
 
-function getBespokeArticleImage(titleOrAlt: string): string {
+export function getBespokeArticleImage(titleOrAlt: string): string {
   const text = (titleOrAlt || "TheSmartMag Editorial Article").toLowerCase();
   const hash = Math.abs(
     titleOrAlt.split("").reduce((acc, char, idx) => acc + char.charCodeAt(0) * (idx + 1), 0)

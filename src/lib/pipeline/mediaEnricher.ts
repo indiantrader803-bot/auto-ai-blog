@@ -60,8 +60,8 @@ export async function enrichMedia(
   let imageResult = {
     url: "",
     alt: `${articleTitle} cover photo`,
-    photographer: "AI Generated Visual",
-    photographerUrl: "https://pollinations.ai",
+    photographer: "SmartMag Editorial",
+    photographerUrl: "https://thesmartmag.com",
   };
 
   // 1. Try Unsplash API
@@ -124,23 +124,13 @@ export async function enrichMedia(
     }
   }
 
-  // 3. Fallback: High-quality AI Generated Image via Pollinations / Seeded Photorealistic Canvas
+  // 3. Fallback: Guaranteed high-resolution Unsplash photography matching topic keywords
   if (!imageResult.url) {
-    const uniqueSeed = `${Date.now()}_${Math.floor(Math.random() * 1000000)}`;
-    const visualStyles = [
-      "bright natural daylight editorial photography, soft morning sunlight, airy atmosphere, crystal clear focus, 8k resolution, vibrant lifelike colors, clean composition",
-      "contemporary sunlit innovation studio, bright white modern architectural background, clean glass surfaces, crisp professional photography, warm natural illumination",
-      "commercial editorial magazine cover photography, bright minimalist composition, clean soft lightbox lighting, vibrant crisp textures, 8k commercial quality",
-      "breathtaking natural landscape photography in bright morning sun, crystal clear vibrant colors, crisp depth of field, uplifting and inspiring",
-      "clean modern executive workstation, sun-drenched Scandinavian office with large windows, bright ambient daylight, sharp macro focus"
-    ];
-    const chosenStyle = visualStyles[Math.floor(Math.random() * visualStyles.length)];
-    const cleanQuery = imageQuery.replace(/[^a-zA-Z0-9\s]/g, " ").slice(0, 50).trim();
-    const prompt = `award-winning bright photograph illustrating ${cleanQuery || articleTitle.slice(0, 45)}, ${chosenStyle}, 16:9 widescreen, bright and clear, no dark shadows, no text, no watermarks`;
-    imageResult.url = `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=1200&height=675&seed=${uniqueSeed}&nologo=true&enhance=true`;
-    imageResult.alt = `${articleTitle} - High Definition Visual`;
-    imageResult.photographer = "SmartMag Visual Studio";
-    imageResult.photographerUrl = "https://thesmartmag.com";
+    const { getBespokeArticleImage } = require("@/components/blog/ArticleImage");
+    imageResult.url = getBespokeArticleImage(articleTitle);
+    imageResult.alt = `${articleTitle} - Editorial Visual`;
+    imageResult.photographer = "Unsplash Professional Photographers";
+    imageResult.photographerUrl = "https://unsplash.com";
   }
 
   // 3.5. Optionally Upload to Amazon S3 CDN Bucket (skipped in fastMode to save cron time budget)
