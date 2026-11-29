@@ -22,6 +22,7 @@ import {
 import AdBanner from "@/components/monetization/AdBanner";
 import MonetagBanner from "@/components/ads/MonetagBanner";
 import AmazonAffiliateShowcase from "@/components/monetization/AmazonAffiliateShowcase";
+import BehindTheLensSection from "@/components/blog/BehindTheLensSection";
 
 interface ArticleItem {
   slug: string;
@@ -258,6 +259,11 @@ export default async function MotionBlogPortal() {
 
           </div>
         )}
+
+        {/* Behind The Lens — Cinematography & Creative Process */}
+        <div className="rounded-3xl overflow-hidden border border-white/10 shadow-2xl">
+          <BehindTheLensSection />
+        </div>
 
         {/* Sponsor Banner Zone */}
         <div className="my-6">
