@@ -301,7 +301,7 @@ export default function Corporate3DPortal() {
                   <TrendingUp className="w-6 h-6" />
                 </div>
                 <span className="text-[11px] font-mono px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/30">
-                  PORT 3004
+                  LIVE DESK
                 </span>
               </div>
               <h3 className="font-bold text-2xl text-white mb-2 group-hover:text-emerald-300 transition-colors">
@@ -319,7 +319,7 @@ export default function Corporate3DPortal() {
                 href="https://trade.thesmartmag.com"
                 target="_blank"
                 rel="noreferrer"
-                className="w-full py-3.5 px-4 rounded-xl font-mono text-xs font-bold uppercase tracking-wider bg-emerald-500/15 hover:bg-emerald-500 hover:text-black border border-emerald-500/30 hover:border-emerald-400 flex items-center justify-center gap-2 transition-all text-emerald-300"
+                className="w-full py-3.5 px-4 rounded-xl font-mono text-xs font-bold uppercase tracking-wider bg-emerald-500/15 hover:bg-emerald-500 hover:text-black border border-emerald-500/30 hover:border-emerald-400 flex items-center justify-center gap-2 transition-all text-emerald-300 shadow-lg shadow-emerald-500/10"
               >
                 <span>Launch Trade Portal</span>
                 <ArrowUpRight className="w-4 h-4" />
@@ -333,7 +333,7 @@ export default function Corporate3DPortal() {
                   <Briefcase className="w-6 h-6" />
                 </div>
                 <span className="text-[11px] font-mono px-3 py-1 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/30">
-                  PORT 3005
+                  ENTERPRISE
                 </span>
               </div>
               <h3 className="font-bold text-2xl text-white mb-2 group-hover:text-amber-300 transition-colors">
@@ -351,7 +351,7 @@ export default function Corporate3DPortal() {
                 href="https://business.thesmartmag.com"
                 target="_blank"
                 rel="noreferrer"
-                className="w-full py-3.5 px-4 rounded-xl font-mono text-xs font-bold uppercase tracking-wider bg-amber-500/15 hover:bg-amber-500 hover:text-black border border-amber-500/30 hover:border-amber-400 flex items-center justify-center gap-2 transition-all text-amber-300"
+                className="w-full py-3.5 px-4 rounded-xl font-mono text-xs font-bold uppercase tracking-wider bg-amber-500/15 hover:bg-amber-500 hover:text-black border border-amber-500/30 hover:border-amber-400 flex items-center justify-center gap-2 transition-all text-amber-300 shadow-lg shadow-amber-500/10"
               >
                 <span>Explore Business Portal</span>
                 <ArrowUpRight className="w-4 h-4" />
@@ -365,7 +365,7 @@ export default function Corporate3DPortal() {
                   <Newspaper className="w-6 h-6" />
                 </div>
                 <span className="text-[11px] font-mono px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/30">
-                  PORT 3001
+                  MAGAZINE
                 </span>
               </div>
               <h3 className="font-bold text-2xl text-white mb-2 group-hover:text-cyan-300 transition-colors">
@@ -383,7 +383,7 @@ export default function Corporate3DPortal() {
                 href="https://blog.thesmartmag.com"
                 target="_blank"
                 rel="noreferrer"
-                className="w-full py-3.5 px-4 rounded-xl font-mono text-xs font-bold uppercase tracking-wider bg-white/5 hover:bg-cyan-500 hover:text-black border border-white/10 hover:border-cyan-400 flex items-center justify-center gap-2 transition-all"
+                className="w-full py-3.5 px-4 rounded-xl font-mono text-xs font-bold uppercase tracking-wider bg-cyan-500/15 hover:bg-cyan-500 hover:text-black border border-cyan-500/30 hover:border-cyan-400 flex items-center justify-center gap-2 transition-all text-cyan-300 shadow-lg shadow-cyan-500/10"
               >
                 <span>Read Articles</span>
                 <ArrowUpRight className="w-4 h-4" />
@@ -397,7 +397,7 @@ export default function Corporate3DPortal() {
                   <ShoppingCart className="w-6 h-6" />
                 </div>
                 <span className="text-[11px] font-mono px-3 py-1 rounded-full bg-purple-500/10 text-purple-300 border border-purple-500/30">
-                  PORT 3002
+                  ECOMMERCE
                 </span>
               </div>
               <h3 className="font-bold text-2xl text-white mb-2 group-hover:text-purple-300 transition-colors">
@@ -415,7 +415,7 @@ export default function Corporate3DPortal() {
                 href="https://store.thesmartmag.com"
                 target="_blank"
                 rel="noreferrer"
-                className="w-full py-3.5 px-4 rounded-xl font-mono text-xs font-bold uppercase tracking-wider bg-purple-500/10 hover:bg-purple-500 hover:text-white border border-purple-500/30 hover:border-purple-400 flex items-center justify-center gap-2 transition-all"
+                className="w-full py-3.5 px-4 rounded-xl font-mono text-xs font-bold uppercase tracking-wider bg-purple-500/15 hover:bg-purple-500 hover:text-white border border-purple-500/30 hover:border-purple-400 flex items-center justify-center gap-2 transition-all text-purple-300 shadow-lg shadow-purple-500/10"
               >
                 <span>Shop Merchandise</span>
                 <ArrowUpRight className="w-4 h-4" />
@@ -429,7 +429,7 @@ export default function Corporate3DPortal() {
                   <Compass className="w-6 h-6" />
                 </div>
                 <span className="text-[11px] font-mono px-3 py-1 rounded-full bg-blue-500/10 text-blue-300 border border-blue-500/30">
-                  PORT 3003
+                  TRAVEL ENGINE
                 </span>
               </div>
               <h3 className="font-bold text-2xl text-white mb-2 group-hover:text-blue-300 transition-colors">
@@ -447,38 +447,54 @@ export default function Corporate3DPortal() {
                 href="https://travel.thesmartmag.com"
                 target="_blank"
                 rel="noreferrer"
-                className="w-full py-3.5 px-4 rounded-xl font-mono text-xs font-bold uppercase tracking-wider bg-white/5 hover:bg-blue-500 hover:text-white border border-white/10 hover:border-blue-400 flex items-center justify-center gap-2 transition-all"
+                className="w-full py-3.5 px-4 rounded-xl font-mono text-xs font-bold uppercase tracking-wider bg-blue-500/15 hover:bg-blue-500 hover:text-white border border-blue-500/30 hover:border-blue-400 flex items-center justify-center gap-2 transition-all text-blue-300 shadow-lg shadow-blue-500/10"
               >
                 <span>Book Travel & Flights</span>
                 <ArrowUpRight className="w-4 h-4" />
               </a>
             </div>
 
-            {/* Card 6: Architecture */}
-            <div className="bg-gradient-to-br from-[#0b1020] to-[#121c38] p-8 rounded-3xl border border-white/15 flex flex-col justify-between">
+            {/* Card 6: Architecture & Multi-Tenant Infrastructure */}
+            <div className="bg-[#0b1020]/75 backdrop-blur-2xl p-8 rounded-3xl border border-cyan-500/30 hover:border-cyan-400/60 hover:-translate-y-2 hover:shadow-[0_30px_60px_-15px_rgba(6,182,212,0.25)] transition-all flex flex-col justify-between relative overflow-hidden group">
               <div>
-                <span className="text-xs font-mono text-cyan-400 font-bold uppercase tracking-wider mb-2 block">System Topography</span>
-                <h3 className="text-2xl font-bold text-white mb-3">Multi-Tenant Isolation</h3>
+                <div className="flex items-center justify-between mb-6">
+                  <div className="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 group-hover:scale-110 transition-transform">
+                    <Server className="w-6 h-6" />
+                  </div>
+                  <span className="text-[11px] font-mono px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/30">
+                    ISOLATED DOMAINS
+                  </span>
+                </div>
+                <h3 className="text-2xl font-bold text-white mb-2 group-hover:text-cyan-300 transition-colors">
+                  Multi-Tenant Infrastructure
+                </h3>
+                <p className="text-sm font-mono text-cyan-400 mb-4">cloud.thesmartmag.com</p>
                 <p className="text-sm text-slate-300 leading-relaxed mb-6">
-                  Our 4 OCPU, 24 GB RAM Oracle Cloud Ampere A1 cluster isolates individual runtime environments with Nginx and PM2.
+                  High-availability multi-tenant cloud infrastructure isolating individual runtime environments with automated reverse-proxy routing and sub-15ms latency.
                 </p>
+                <div className="space-y-2 mb-8 text-xs font-mono text-slate-400">
+                  <div className="flex items-center gap-2"><Check className="w-3.5 h-3.5 text-cyan-400" /> Dedicated 4 OCPU, 24 GB RAM Architecture</div>
+                  <div className="flex items-center gap-2"><Check className="w-3.5 h-3.5 text-cyan-400" /> Continuous 24/7 Zero-Sleep Cloud Execution</div>
+                </div>
               </div>
-              <div className="space-y-3">
+              <div className="grid grid-cols-2 gap-3">
                 <a
                   href="https://trade.thesmartmag.com"
                   target="_blank"
                   rel="noreferrer"
-                  className="w-full py-3 px-4 rounded-xl bg-emerald-500 text-black font-mono text-xs font-bold flex items-center justify-between hover:bg-emerald-400 transition-all"
+                  className="py-3 px-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500 hover:text-black border border-emerald-500/30 font-mono text-xs font-bold text-center text-emerald-300 transition-all flex items-center justify-center gap-1"
                 >
-                  <span>trade.thesmartmag.com &rarr;</span>
+                  <span>Trade</span>
+                  <ArrowUpRight className="w-3 h-3" />
                 </a>
                 <a
                   href="https://business.thesmartmag.com"
                   target="_blank"
                   rel="noreferrer"
-                  className="w-full py-3 px-4 rounded-xl bg-amber-500 text-black font-mono text-xs font-bold flex items-center justify-between hover:bg-amber-400 transition-all"
+                  className="py-3 px-3 rounded-xl bg-amber-500/15 hover:bg-amber-500 hover:text-black border border-amber-500/30 font-mono text-xs font-bold text-center text-amber-300 transition-all flex items-center justify-center gap-1"
                 >
-                  <span>business.thesmartmag.com &rarr;</span>
+                  <span>Business</span>
+                  <ArrowUpRight className="w-3 h-3" />
                 </a>
               </div>
             </div>
