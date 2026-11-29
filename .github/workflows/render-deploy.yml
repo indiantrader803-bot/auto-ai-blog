@@ -42,7 +42,7 @@ jobs:
           code=$(curl -s -o /tmp/hook-response.txt -w "%{http_code}" -X POST "$HOOK_URL")
           echo "Render responded with HTTP $code"
           cat /tmp/hook-response.txt || true
-          if [ "$code" != "200" ]; then
+          if [ "$code" != "200" ] && [ "$code" != "201" ] && [ "$code" != "202" ]; then
             echo "::error::Deploy hook failed with HTTP $code"
             exit 1
           fi
