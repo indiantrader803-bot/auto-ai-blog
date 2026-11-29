@@ -43,6 +43,10 @@ export function middleware(req: NextRequest) {
   // 3. blog.thesmartmag.com -> Serves /blog exclusively (URL stays blog.thesmartmag.com)
   if (host.startsWith("blog.")) {
     if (!pathname.startsWith("/api") && !pathname.startsWith("/_next") && !pathname.includes(".")) {
+      // If user accesses /category/* or /author/* or /tag/* on blog subdomain, rewrite directly without prepending /blog
+      if (pathname.startsWith("/category") || pathname.startsWith("/author") || pathname.startsWith("/tag") || pathname.startsWith("/search")) {
+        return NextResponse.rewrite(new URL(pathname + search, req.url));
+      }
       const rewrittenPath = pathname === "/" ? "/blog" : pathname.startsWith("/blog") ? pathname : `/blog${pathname}`;
       return NextResponse.rewrite(new URL(rewrittenPath + search, req.url));
     }
