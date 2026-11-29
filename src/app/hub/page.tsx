@@ -19,10 +19,12 @@ import {
   CreditCard,
   Sun,
   Moon,
-  ExternalLink,
-  Laptop
+  Globe,
+  Check
 } from "lucide-react";
 import { HUB_AI_TOOLS } from "@/lib/hub/toolDefinitions";
+import { useTravelCurrency } from "@/context/TravelCurrencyContext";
+import { SUPPORTED_CURRENCIES } from "@/lib/travel/currency";
 
 const TOOL_ICONS: Record<string, React.ReactNode> = {
   "pdf-assistant": <FileText className="w-6 h-6 text-cyan-500" />,
@@ -35,9 +37,19 @@ const TOOL_ICONS: Record<string, React.ReactNode> = {
   "business-automation": <Workflow className="w-6 h-6 text-blue-500" />,
 };
 
+const BASE_PLANS = [
+  { name: "Starter", inr: 199, period: "month", credits: "250 Credits", desc: "For students & solo creators", popular: false },
+  { name: "Creator", inr: 499, period: "month", credits: "750 Credits", desc: "For full-time writers & bloggers", popular: true },
+  { name: "Pro", inr: 999, period: "month", credits: "2,000 Credits", desc: "For quantitative traders & agencies", popular: false },
+  { name: "Business", inr: 2499, period: "month", credits: "6,000 Credits", desc: "For high-scale enterprise workflows", popular: false },
+];
+
 export default function SmartMagAiHubPage() {
   const [selectedCategory, setSelectedCategory] = useState<string>("ALL");
   const [isDark, setIsDark] = useState<boolean>(true);
+  const [currencyDropdownOpen, setCurrencyDropdownOpen] = useState(false);
+
+  const { currency, setCurrency, formatPrice, currencyInfo } = useTravelCurrency();
 
   useEffect(() => {
     const isDarkMode =
@@ -71,6 +83,17 @@ export default function SmartMagAiHubPage() {
     ? toolsList
     : toolsList.filter((t) => t.category === selectedCategory);
 
+  const currencyOptions = [
+    { code: "INR", label: "₹ INR (India)", flag: "🇮🇳" },
+    { code: "USD", label: "$ USD (United States)", flag: "🇺🇸" },
+    { code: "EUR", label: "€ EUR (Europe)", flag: "🇪🇺" },
+    { code: "GBP", label: "£ GBP (United Kingdom)", flag: "🇬🇧" },
+    { code: "AED", label: "AED (United Arab Emirates)", flag: "🇦🇪" },
+    { code: "AUD", label: "A$ AUD (Australia)", flag: "🇦🇺" },
+    { code: "CAD", label: "C$ CAD (Canada)", flag: "🇨🇦" },
+    { code: "SGD", label: "S$ SGD (Singapore)", flag: "🇸🇬" },
+  ];
+
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[#070b14] text-slate-900 dark:text-slate-100 font-sans transition-colors duration-300 selection:bg-cyan-500 selection:text-black">
       {/* Top Navbar */}
@@ -93,6 +116,45 @@ export default function SmartMagAiHubPage() {
           </div>
 
           <div className="flex items-center gap-2 sm:gap-3">
+            {/* Country / Currency Switcher Dropdown */}
+            <div className="relative">
+              <button
+                onClick={() => setCurrencyDropdownOpen(!currencyDropdownOpen)}
+                className="px-2.5 py-1.5 rounded-xl text-xs font-mono font-bold bg-slate-100 hover:bg-slate-200 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 transition-colors flex items-center gap-1.5"
+              >
+                <span>{currencyInfo.flag}</span>
+                <span>{currencyInfo.code}</span>
+              </button>
+
+              {currencyDropdownOpen && (
+                <div className="absolute right-0 mt-2 w-52 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-2 z-50 animate-in fade-in zoom-in-95">
+                  <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 px-3 py-1.5">
+                    Select Your Currency
+                  </div>
+                  {currencyOptions.map((opt) => (
+                    <button
+                      key={opt.code}
+                      onClick={() => {
+                        setCurrency(opt.code);
+                        setCurrencyDropdownOpen(false);
+                      }}
+                      className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-mono transition-colors ${
+                        currency === opt.code
+                          ? "bg-cyan-500 text-black font-bold"
+                          : "text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5"
+                      }`}
+                    >
+                      <span className="flex items-center gap-2">
+                        <span>{opt.flag}</span>
+                        <span>{opt.label}</span>
+                      </span>
+                      {currency === opt.code && <Check className="w-3.5 h-3.5" />}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+
             {/* Color Mode Toggle Button */}
             <button
               onClick={toggleTheme}
@@ -102,12 +164,12 @@ export default function SmartMagAiHubPage() {
               {isDark ? (
                 <>
                   <Sun className="w-4 h-4 text-amber-400" />
-                  <span className="hidden md:inline">Light Mode</span>
+                  <span className="hidden md:inline">Light</span>
                 </>
               ) : (
                 <>
                   <Moon className="w-4 h-4 text-indigo-600" />
-                  <span className="hidden md:inline">Dark Mode</span>
+                  <span className="hidden md:inline">Dark</span>
                 </>
               )}
             </button>
@@ -116,7 +178,7 @@ export default function SmartMagAiHubPage() {
               href="/hub/pricing"
               className="hidden sm:inline-block px-3 py-2 rounded-xl text-xs font-mono font-semibold text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white transition-colors"
             >
-              Pricing &amp; Plans
+              Pricing
             </Link>
             <Link
               href="/vip/login"
@@ -141,7 +203,7 @@ export default function SmartMagAiHubPage() {
         <div className="max-w-4xl mx-auto text-center relative z-10 space-y-5">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-cyan-50 dark:bg-white/5 border border-cyan-200 dark:border-white/10 text-cyan-700 dark:text-cyan-400">
             <Zap className="w-3.5 h-3.5" />
-            <span>Commercial AI Cloud Ecosystem • Ready To Use</span>
+            <span>Commercial AI Cloud Ecosystem • Localized in {currencyInfo.name}</span>
           </div>
 
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-slate-900 dark:text-white tracking-tight leading-tight">
@@ -167,7 +229,7 @@ export default function SmartMagAiHubPage() {
               href="/hub/pricing"
               className="px-6 py-3 rounded-xl text-xs sm:text-sm font-mono font-semibold text-slate-700 dark:text-white bg-slate-200/80 hover:bg-slate-300 dark:bg-white/10 dark:hover:bg-white/15 border border-slate-300 dark:border-white/10 transition-colors"
             >
-              Subscription Plans (₹199/mo)
+              Plans (From {formatPrice(199, "INR", false)}/mo)
             </Link>
           </div>
         </div>
@@ -258,21 +320,18 @@ export default function SmartMagAiHubPage() {
         <div className="text-center max-w-2xl mx-auto mb-12 space-y-3">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-bold bg-amber-100 dark:bg-amber-500/10 text-amber-800 dark:text-amber-400 border border-amber-200 dark:border-amber-500/20">
             <CreditCard className="w-3.5 h-3.5" />
-            <span>Razorpay 256-Bit Encrypted INR Gateway</span>
+            <span>Global Multi-Currency Checkout ({currencyInfo.code})</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white">Transparent Subscription Plans</h2>
+          <h2 className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white">
+            Localized Subscription Plans
+          </h2>
           <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
-            Every subscription includes monthly recurring wallet credits and unlocked priority queues.
+            Showing official regional pricing in {currencyInfo.flag} {currencyInfo.name} ({currencyInfo.code}).
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-          {[
-            { name: "Starter", price: "₹199", period: "month", credits: "250 Credits", desc: "For students & solo creators", popular: false },
-            { name: "Creator", price: "₹499", period: "month", credits: "750 Credits", desc: "For full-time writers & bloggers", popular: true },
-            { name: "Pro", price: "₹999", period: "month", credits: "2,000 Credits", desc: "For quantitative traders & agencies", popular: false },
-            { name: "Business", price: "₹2,499", period: "month", credits: "6,000 Credits", desc: "For high-scale enterprise workflows", popular: false },
-          ].map((plan, idx) => (
+          {BASE_PLANS.map((plan, idx) => (
             <div
               key={idx}
               className={`rounded-2xl p-6 border flex flex-col justify-between relative ${
@@ -290,7 +349,9 @@ export default function SmartMagAiHubPage() {
               <div className="space-y-4">
                 <h3 className="text-lg font-bold text-slate-900 dark:text-white">{plan.name}</h3>
                 <div className="flex items-baseline gap-1 font-mono">
-                  <span className="text-3xl font-black text-slate-900 dark:text-white">{plan.price}</span>
+                  <span className="text-3xl font-black text-slate-900 dark:text-white">
+                    {formatPrice(plan.inr, "INR", false)}
+                  </span>
                   <span className="text-xs text-slate-500 dark:text-slate-400">/ {plan.period}</span>
                 </div>
                 <div className="px-3 py-1.5 rounded-xl bg-cyan-100 dark:bg-cyan-500/10 text-cyan-800 dark:text-cyan-400 text-xs font-mono font-bold">

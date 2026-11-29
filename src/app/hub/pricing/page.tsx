@@ -2,7 +2,8 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { ArrowLeft, CheckCircle2, ShieldCheck, Zap, CreditCard, Sun, Moon } from "lucide-react";
+import { ArrowLeft, CheckCircle2, ShieldCheck, Zap, CreditCard, Sun, Moon, Globe, Check } from "lucide-react";
+import { useTravelCurrency } from "@/context/TravelCurrencyContext";
 
 declare global {
   interface Window {
@@ -29,6 +30,9 @@ export default function HubPricingPage() {
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [isDark, setIsDark] = useState<boolean>(true);
+  const [currencyDropdownOpen, setCurrencyDropdownOpen] = useState(false);
+
+  const { currency, setCurrency, formatPrice, currencyInfo } = useTravelCurrency();
 
   useEffect(() => {
     const isDarkMode =
@@ -55,13 +59,24 @@ export default function HubPricingPage() {
     }
   };
 
+  const currencyOptions = [
+    { code: "INR", label: "₹ INR (India)", flag: "🇮🇳" },
+    { code: "USD", label: "$ USD (United States)", flag: "🇺🇸" },
+    { code: "EUR", label: "€ EUR (Europe)", flag: "🇪🇺" },
+    { code: "GBP", label: "£ GBP (United Kingdom)", flag: "🇬🇧" },
+    { code: "AED", label: "AED (United Arab Emirates)", flag: "🇦🇪" },
+    { code: "AUD", label: "A$ AUD (Australia)", flag: "🇦🇺" },
+    { code: "CAD", label: "C$ CAD (Canada)", flag: "🇨🇦" },
+    { code: "SGD", label: "S$ SGD (Singapore)", flag: "🇸🇬" },
+  ];
+
   const handlePurchase = async (type: "SUBSCRIPTION" | "CREDIT_PACK", item: any) => {
     setLoading(item.id);
     setErrorMsg(null);
     setSuccessMsg(null);
 
     try {
-      // 1. Create Order on Server
+      // 1. Create Order on Server (Always anchored in INR paise on Razorpay)
       const res = await fetch("/api/hub/billing/order", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -101,7 +116,7 @@ export default function HubPricingPage() {
         amount: orderData.amount,
         currency: orderData.currency,
         name: "SmartMag AI Hub",
-        description: `${item.name} (${item.credits} Credits)`,
+        description: `${item.name} (${item.credits} Credits) - Localized: ${formatPrice(item.priceInr, "INR", false)}`,
         order_id: orderData.orderId,
         handler: async (response: any) => {
           try {
@@ -152,7 +167,47 @@ export default function HubPricingPage() {
             <span>Back to AI Hub</span>
           </Link>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
+            {/* Country / Currency Switcher Dropdown */}
+            <div className="relative">
+              <button
+                onClick={() => setCurrencyDropdownOpen(!currencyDropdownOpen)}
+                className="px-2.5 py-1.5 rounded-xl text-xs font-mono font-bold bg-slate-100 hover:bg-slate-200 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 transition-colors flex items-center gap-1.5"
+              >
+                <span>{currencyInfo.flag}</span>
+                <span>{currencyInfo.code}</span>
+              </button>
+
+              {currencyDropdownOpen && (
+                <div className="absolute right-0 mt-2 w-52 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-2 z-50 animate-in fade-in zoom-in-95">
+                  <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 px-3 py-1.5">
+                    Select Your Currency
+                  </div>
+                  {currencyOptions.map((opt) => (
+                    <button
+                      key={opt.code}
+                      onClick={() => {
+                        setCurrency(opt.code);
+                        setCurrencyDropdownOpen(false);
+                      }}
+                      className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-mono transition-colors ${
+                        currency === opt.code
+                          ? "bg-cyan-500 text-black font-bold"
+                          : "text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5"
+                      }`}
+                    >
+                      <span className="flex items-center gap-2">
+                        <span>{opt.flag}</span>
+                        <span>{opt.label}</span>
+                      </span>
+                      {currency === opt.code && <Check className="w-3.5 h-3.5" />}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* Color Mode Toggle */}
             <button
               onClick={toggleTheme}
               aria-label="Toggle Color Theme"
@@ -171,7 +226,7 @@ export default function HubPricingPage() {
               )}
             </button>
 
-            <div className="flex items-center gap-1.5 text-xs font-mono text-cyan-600 dark:text-cyan-400">
+            <div className="hidden sm:flex items-center gap-1.5 text-xs font-mono text-cyan-600 dark:text-cyan-400">
               <ShieldCheck className="w-4 h-4" />
               <span>Razorpay Secured</span>
             </div>
@@ -185,13 +240,13 @@ export default function HubPricingPage() {
         <div className="text-center max-w-2xl mx-auto space-y-3">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-cyan-100 dark:bg-white/5 border border-cyan-200 dark:border-white/10 text-cyan-800 dark:text-cyan-400">
             <CreditCard className="w-3.5 h-3.5" />
-            <span>Credit Packs &amp; Subscriptions in INR (₹)</span>
+            <span>Automatic Regional Localization ({currencyInfo.name})</span>
           </div>
           <h1 className="text-3xl sm:text-5xl font-black text-slate-900 dark:text-white tracking-tight">
             Plans &amp; Instant Top-Ups
           </h1>
           <p className="text-sm text-slate-600 dark:text-slate-400">
-            Choose a recurring monthly subscription with priority cloud access or purchase one-time credit packs that never expire.
+            Pricing displayed in {currencyInfo.flag} {currencyInfo.name} ({currencyInfo.code}). Supports all international cards, UPI, and global banking.
           </p>
         </div>
 
@@ -233,7 +288,9 @@ export default function HubPricingPage() {
                 <div className="space-y-4">
                   <h3 className="text-lg font-bold text-slate-900 dark:text-white">{plan.name}</h3>
                   <div className="flex items-baseline gap-1 font-mono">
-                    <span className="text-3xl font-black text-slate-900 dark:text-white">₹{plan.priceInr}</span>
+                    <span className="text-3xl font-black text-slate-900 dark:text-white">
+                      {formatPrice(plan.priceInr, "INR", false)}
+                    </span>
                     <span className="text-xs text-slate-500 dark:text-slate-400">/ {plan.period}</span>
                   </div>
                   <div className="px-3 py-1.5 rounded-xl bg-cyan-100 dark:bg-cyan-500/10 text-cyan-800 dark:text-cyan-400 text-xs font-mono font-bold">
@@ -248,7 +305,7 @@ export default function HubPricingPage() {
                     disabled={loading === plan.id}
                     className="w-full py-2.5 rounded-xl text-xs font-mono font-bold uppercase tracking-wider text-black bg-gradient-to-r from-cyan-400 to-blue-400 hover:from-cyan-300 hover:to-blue-300 transition-all disabled:opacity-50 shadow-md shadow-cyan-500/20"
                   >
-                    {loading === plan.id ? "Opening Gateway..." : `Subscribe ₹${plan.priceInr}`}
+                    {loading === plan.id ? "Opening Gateway..." : `Subscribe ${formatPrice(plan.priceInr, "INR", false)}`}
                   </button>
                 </div>
               </div>
@@ -274,7 +331,9 @@ export default function HubPricingPage() {
                   <div className="text-2xl font-black text-cyan-600 dark:text-cyan-400 font-mono mt-1">
                     {pack.credits} <span className="text-xs text-slate-500 dark:text-slate-400">Credits</span>
                   </div>
-                  <p className="text-sm font-bold text-slate-700 dark:text-slate-300 font-mono mt-2">₹{pack.priceInr}</p>
+                  <p className="text-sm font-bold text-slate-700 dark:text-slate-300 font-mono mt-2">
+                    {formatPrice(pack.priceInr, "INR", false)}
+                  </p>
                 </div>
 
                 <button
@@ -282,7 +341,7 @@ export default function HubPricingPage() {
                   disabled={loading === pack.id}
                   className="w-full py-2 rounded-xl text-xs font-mono font-bold uppercase tracking-wider text-slate-900 dark:text-white bg-slate-100 hover:bg-slate-200 dark:bg-white/10 dark:hover:bg-white/20 transition-all disabled:opacity-50"
                 >
-                  {loading === pack.id ? "Opening Gateway..." : `Top Up ₹${pack.priceInr}`}
+                  {loading === pack.id ? "Opening Gateway..." : `Top Up ${formatPrice(pack.priceInr, "INR", false)}`}
                 </button>
               </div>
             ))}
