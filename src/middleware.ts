@@ -36,27 +36,51 @@ export function middleware(req: NextRequest) {
     return NextResponse.redirect(targetUrl, 301);
   }
 
-  // 3. Consolidated Authority: Permanent 301 Redirect for travel.thesmartmag.com -> thesmartmag.com/travel/*
-  if (host.startsWith("travel.")) {
-    const targetPath = pathname === "/" ? "/travel" : `/travel${pathname.replace(/^\/travel/, "")}`;
-    const targetUrl = new URL(`https://thesmartmag.com${targetPath}${search}`);
-    return NextResponse.redirect(targetUrl, 301);
+  // =========================================================================
+  // SUBDOMAIN REWRITES: Transparently serve vertical routes on subdomains
+  // =========================================================================
+
+  // 3. blog.thesmartmag.com -> Serves /blog exclusively (URL stays blog.thesmartmag.com)
+  if (host.startsWith("blog.")) {
+    if (!pathname.startsWith("/api") && !pathname.startsWith("/_next") && !pathname.includes(".")) {
+      const rewrittenPath = pathname === "/" ? "/blog" : pathname.startsWith("/blog") ? pathname : `/blog${pathname}`;
+      return NextResponse.rewrite(new URL(rewrittenPath + search, req.url));
+    }
   }
 
-  // 4. Consolidated Authority: Permanent 301 Redirect for store.thesmartmag.com -> thesmartmag.com/store/*
+  // 4. store.thesmartmag.com -> Serves /store exclusively (URL stays store.thesmartmag.com)
   if (host.startsWith("store.")) {
-    const targetPath = pathname === "/" ? "/store" : `/store${pathname.replace(/^\/store/, "")}`;
-    const targetUrl = new URL(`https://thesmartmag.com${targetPath}${search}`);
-    return NextResponse.redirect(targetUrl, 301);
+    if (!pathname.startsWith("/api") && !pathname.startsWith("/_next") && !pathname.includes(".")) {
+      const rewrittenPath = pathname === "/" ? "/store" : pathname.startsWith("/store") ? pathname : `/store${pathname}`;
+      return NextResponse.rewrite(new URL(rewrittenPath + search, req.url));
+    }
   }
 
-  // 5. Consolidated Authority: Permanent 301 Redirect for trade.thesmartmag.com -> thesmartmag.com/
+  // 5. travel.thesmartmag.com -> Serves /travel exclusively (URL stays travel.thesmartmag.com)
+  if (host.startsWith("travel.")) {
+    if (!pathname.startsWith("/api") && !pathname.startsWith("/_next") && !pathname.includes(".")) {
+      const rewrittenPath = pathname === "/" ? "/travel" : pathname.startsWith("/travel") ? pathname : `/travel${pathname}`;
+      return NextResponse.rewrite(new URL(rewrittenPath + search, req.url));
+    }
+  }
+
+  // 6. trade.thesmartmag.com -> Serves /trade exclusively (URL stays trade.thesmartmag.com)
   if (host.startsWith("trade.")) {
-    const targetUrl = new URL(`https://thesmartmag.com/`);
-    return NextResponse.redirect(targetUrl, 301);
+    if (!pathname.startsWith("/api") && !pathname.startsWith("/_next") && !pathname.includes(".")) {
+      const rewrittenPath = pathname === "/" ? "/trade" : pathname.startsWith("/trade") ? pathname : `/trade${pathname}`;
+      return NextResponse.rewrite(new URL(rewrittenPath + search, req.url));
+    }
   }
 
-  // 6. Clean 301 Redirects for Legacy / Removed Routes to prevent 404s
+  // 7. business.thesmartmag.com -> Serves /business exclusively (URL stays business.thesmartmag.com)
+  if (host.startsWith("business.")) {
+    if (!pathname.startsWith("/api") && !pathname.startsWith("/_next") && !pathname.includes(".")) {
+      const rewrittenPath = pathname === "/" ? "/business" : pathname.startsWith("/business") ? pathname : `/business${pathname}`;
+      return NextResponse.rewrite(new URL(rewrittenPath + search, req.url));
+    }
+  }
+
+  // 8. Clean 301 Redirects for Legacy / Removed Routes to prevent 404s
   if (pathname === "/best-prop-firms" || pathname.startsWith("/reviews/") || pathname === "/tools") {
     return NextResponse.redirect(new URL(`https://thesmartmag.com/best-ai-tools`, req.url), 301);
   }
