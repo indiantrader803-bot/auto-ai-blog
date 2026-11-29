@@ -122,6 +122,7 @@ model User {
   email                String     @unique
   name                 String?
   passwordHash         String
+  role                 String     @default("USER") // USER, SUPPORT, ADMIN, SUPERADMIN
   isVip                Boolean    @default(true)
   vipTier              String     @default("VIP_MEMBER")
   emailVerified        Boolean    @default(false)
@@ -132,7 +133,15 @@ model User {
   updatedAt            DateTime   @updatedAt
   sessions             Session[]
 
+  // AI Hub Relations
+  wallet               CreditWallet?
+  creditLedgers        CreditLedger[]
+  subscriptions        Subscription[]
+  paymentOrders        PaymentOrder[]
+  aiJobs               AiJob[]
+
   @@index([email])
+  @@index([role])
   @@index([resetPasswordToken])
 }
 
@@ -144,5 +153,117 @@ model Session {
   user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId])
+}
+
+// ==============================================================================
+// SMARTMAG AI HUB — SAAS CREDIT, BILLING & JOB MODELS
+// ==============================================================================
+
+model CreditWallet {
+  id              String   @id @default(cuid())
+  userId          String   @unique
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  balance         Int      @default(25) // Complimentary trial credits on signup
+  purchasedTotal  Int      @default(0)
+  consumedTotal   Int      @default(0)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([userId])
+}
+
+model CreditLedger {
+  id              String   @id @default(cuid())
+  userId          String
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  amount          Int      // Positive for credit additions, negative for deductions
+  balanceBefore   Int
+  balanceAfter    Int
+  reason          String   // SIGNUP_BONUS, PLAN_GRANT, TOPUP_PURCHASE, TOOL_USAGE, REFUND, ADMIN_ADJUSTMENT
+  referenceId     String?  // Associated paymentId, orderId, or jobId
+  toolSlug        String?  // e.g. "pdf-assistant", "writing-studio"
+  createdAt       DateTime @default(now())
+
+  @@index([userId, createdAt(sort: Desc)])
+}
+
+model SubscriptionPlan {
+  id              String   @id @default(cuid())
+  slug            String   @unique // free, starter, creator, pro, business
+  name            String
+  priceInr        Int      // In whole Rupees (e.g. 199, 499, 999, 2499)
+  monthlyCredits  Int      // 250, 750, 2000, 6000
+  features        String   // JSON array of strings
+  isPopular       Boolean  @default(false)
+  isActive        Boolean  @default(true)
+  subscriptions   Subscription[]
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model Subscription {
+  id              String           @id @default(cuid())
+  userId          String
+  user            User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  planId          String
+  plan            SubscriptionPlan @relation(fields: [planId], references: [id])
+  status          String           @default("ACTIVE") // ACTIVE, CANCELED, EXPIRED
+  startDate       DateTime         @default(now())
+  expiresAt       DateTime
+  autoRenew       Boolean          @default(true)
+  paymentId       String?
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+
+  @@index([userId, status])
+}
+
+model CreditPack {
+  id              String   @id @default(cuid())
+  name            String   // Mini, Standard, Advanced, Enterprise
+  credits         Int      // 100, 350, 1000, 2800
+  priceInr        Int      // 99, 299, 799, 1999
+  isActive        Boolean  @default(true)
+  createdAt       DateTime @default(now())
+}
+
+model PaymentOrder {
+  id               String   @id @default(cuid())
+  userId           String
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  razorpayOrderId  String   @unique
+  razorpayPaymentId String?
+  amountPaise      Int      // In paise (100 paise = 1 INR)
+  currency         String   @default("INR")
+  status           String   @default("CREATED") // CREATED, PAID, FAILED
+  itemType         String   // SUBSCRIPTION or CREDIT_PACK
+  itemId           String   // plan slug or pack id
+  metadata         String?  // JSON string
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@index([userId, status])
+  @@index([razorpayOrderId])
+}
+
+model AiJob {
+  id              String   @id @default(cuid())
+  userId          String
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  toolSlug        String   // pdf-assistant, writing-studio, spreadsheet-analyst, etc.
+  status          String   @default("QUEUED") // QUEUED, RUNNING, SUCCEEDED, FAILED, CANCELED
+  creditsReserved Int      @default(0)
+  creditsDeducted Int      @default(0)
+  inputData       String   // JSON string of inputs
+  outputData      String?  // JSON or text string of results
+  errorMessage    String?
+  provider        String   @default("GOOGLE_GEMINI")
+  modelUsed       String?
+  durationMs      Int      @default(0)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([userId, status, createdAt(sort: Desc)])
+  @@index([toolSlug, status])
 }
 

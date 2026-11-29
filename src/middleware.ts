@@ -84,6 +84,14 @@ export function middleware(req: NextRequest) {
     }
   }
 
+  // 7. app.thesmartmag.com -> Serves SmartMag AI Hub exclusively (URL stays app.thesmartmag.com)
+  if (host.startsWith("app.") || host.startsWith("hub.")) {
+    if (!pathname.startsWith("/api") && !pathname.startsWith("/_next") && !pathname.includes(".")) {
+      const rewrittenPath = pathname === "/" ? "/hub" : pathname.startsWith("/hub") ? pathname : `/hub${pathname}`;
+      return NextResponse.rewrite(new URL(rewrittenPath + search, req.url));
+    }
+  }
+
   // 7. business.thesmartmag.com -> Serves /business exclusively (URL stays business.thesmartmag.com)
   if (host.startsWith("business.")) {
     if (!pathname.startsWith("/api") && !pathname.startsWith("/_next") && !pathname.includes(".")) {
