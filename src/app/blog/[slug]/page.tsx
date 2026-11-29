@@ -29,6 +29,7 @@ import KeyInsightBox from "@/components/blog/KeyInsightBox";
 import MonetagBanner from "@/components/ads/MonetagBanner";
 import VipContentGate from "@/components/vip/VipContentGate";
 import ArticleContentGate from "@/components/vip/ArticleContentGate";
+import MotionVipPaywall from "@/components/monetization/MotionVipPaywall";
 import ArticleContentExplainer from "@/components/blog/ArticleContentExplainer";
 import { getCurrentUser } from "@/lib/auth";
 import { getArticleBySlug, getAllCatalogArticles } from "@/lib/content/articles";
@@ -591,6 +592,12 @@ export default async function BlogPostPage({ params }: Props) {
 
             {/* Monetag Non-Intrusive Bottom Banner (Excluded for VIP Members) */}
             {!isVipUser && <MonetagBanner slotType="article_bottom" className="my-8" />}
+
+            {/* 👑 VIP Tier Selection & Razorpay Gateway */}
+            <MotionVipPaywall
+              articleTitle={post.title}
+              articleSlug={post.slug}
+            />
 
             {/* In-Article Exclusive VIP Content Gate */}
             <VipContentGate
