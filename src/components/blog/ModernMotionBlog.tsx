@@ -24,6 +24,8 @@ import {
 } from 'lucide-react';
 import { formatDate } from '@/lib/utils';
 import ArticleImage from '@/components/blog/ArticleImage';
+import Navbar from '@/components/layout/Navbar';
+import Footer from '@/components/layout/Footer';
 
 export interface MotionArticle {
   slug: string;
@@ -84,61 +86,8 @@ export default function ModernMotionBlog({ articles }: ModernMotionBlogProps) {
         <div className="absolute bottom-10 left-10 w-[500px] h-[500px] bg-gradient-to-tr from-emerald-500/10 to-transparent rounded-full blur-[150px]" />
       </div>
 
-      {/* Modern Kinetic Navigation Bar */}
-      <header className="sticky top-0 z-50 px-4 sm:px-8 py-3.5 backdrop-blur-2xl bg-[#030712]/80 border-b border-white/10 transition-all">
-        <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
-          
-          {/* Brand */}
-          <Link href="/blog" className="flex items-center gap-3 group">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-400 via-blue-500 to-purple-600 p-0.5 shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform">
-              <div className="w-full h-full bg-[#030712] rounded-[10px] flex items-center justify-center">
-                <Sparkles className="w-5 h-5 text-cyan-400 animate-pulse" />
-              </div>
-            </div>
-            <div className="flex flex-col">
-              <span className="font-extrabold text-lg tracking-wider text-white font-display">
-                THESMARTMAG
-              </span>
-              <span className="font-mono text-[9px] tracking-widest uppercase text-cyan-400 font-semibold">
-                Autonomous Journal
-              </span>
-            </div>
-          </Link>
-
-          {/* Quick Pillar Links */}
-          <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
-            <Link href="/" className="hover:text-cyan-400 transition-colors">
-              Ecosystem
-            </Link>
-            <a href="https://trade.thesmartmag.com" target="_blank" rel="noreferrer" className="hover:text-emerald-400 transition-colors flex items-center gap-1">
-              <TrendingUp className="w-3.5 h-3.5 text-emerald-400" />
-              Trade Desk
-            </a>
-            <a href="https://business.thesmartmag.com" target="_blank" rel="noreferrer" className="hover:text-amber-400 transition-colors">
-              B2B Solutions
-            </a>
-            <a href="https://store.thesmartmag.com" target="_blank" rel="noreferrer" className="hover:text-purple-400 transition-colors">
-              Store
-            </a>
-            <a href="https://travel.thesmartmag.com" target="_blank" rel="noreferrer" className="hover:text-blue-400 transition-colors">
-              Travel
-            </a>
-          </nav>
-
-          {/* Search Input */}
-          <div className="relative max-w-xs w-full hidden sm:block">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-            <input
-              type="text"
-              placeholder="Search research & models..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-white/5 border border-white/10 rounded-xl pl-9 pr-4 py-2 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-cyan-400 focus:bg-white/10 transition-all font-mono"
-            />
-          </div>
-
-        </div>
-      </header>
+      {/* SmartMag Full Classic Menubar (Trending Ticker, Categories & Search) */}
+      <Navbar />
 
       {/* Main Container */}
       <main className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
@@ -340,20 +289,8 @@ export default function ModernMotionBlog({ articles }: ModernMotionBlogProps) {
 
       </main>
 
-      {/* Modern Dark Footer */}
-      <footer className="relative z-10 border-t border-white/10 bg-[#02050e] py-12 px-6 mt-16">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6 text-xs text-slate-400 font-mono">
-          <div className="flex items-center gap-3">
-            <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
-            <span className="text-slate-200 font-bold">TheSmartMag Autonomous Journal</span>
-            <span>&bull;</span>
-            <span>MotionSites Architecture</span>
-          </div>
-          <div>
-            &copy; 2026 TheSmartMag Ecosystem. All rights reserved.
-          </div>
-        </div>
-      </footer>
+      {/* Classic SmartMag Multi-Vertical Footer */}
+      <Footer />
 
     </div>
   );
