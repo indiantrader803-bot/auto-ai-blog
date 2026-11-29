@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Smart Mag — Media, Commerce & Systems</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Google Fonts: Inter + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            // Unslop Ink Neutral Ramp (references/tokens.md)
+            ink: {
+              deep: '#07080d',
+              bg: '#0b0d14',
+              card: '#11141c',
+              raised: '#1a1e28',
+              hairline: 'rgba(238, 240, 245, 0.08)',
+              primary: '#eef0f5',
+              secondary: '#a3a9b8',
+              muted: '#7a8296',
+            },
+            accent: {
+              DEFAULT: '#06b6d4', // Focused technical teal
+              hover: '#0891b2',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #0b0d14;
+      color: #eef0f5;
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .border-hairline {
+      border: 1px solid rgba(238, 240, 245, 0.08);
+    }
+
+    .surface-card {
+      background-color: #11141c;
+      border: 1px solid rgba(238, 240, 245, 0.08);
+      border-radius: 12px;
+    }
+
+    .surface-card:hover {
+      background-color: #151924;
+      border-color: rgba(238, 240, 245, 0.14);
+    }
+
+    .surface-raised {
+      background-color: #1a1e28;
+      border: 1px solid rgba(238, 240, 245, 0.08);
+    }
+
+    /* Tabular numbers for clean financial & metric data */
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-ink-bg min-h-screen">
+
+  <!-- Top Navigation (Dense, Quiet, 56px height) -->
+  <header class="sticky top-0 z-50 bg-[#0b0d14]/90 backdrop-blur-md border-b border-hairline">
+    <div class="max-w-6xl mx-auto px-6 h-14 flex items-center justify-between">
+      
+      <!-- Brand Wordmark -->
+      <a href="/" class="flex items-center gap-3">
+        <div class="w-6 h-6 rounded bg-ink-raised border border-hairline flex items-center justify-center text-ink-primary font-mono text-xs font-semibold">
+          S
+        </div>
+        <span class="font-medium text-sm text-ink-primary tracking-tight">The Smart Mag</span>
+        <span class="text-xs font-mono text-ink-muted hidden sm:inline">&mdash; Systems</span>
+      </a>
+
+      <!-- Navigation Links -->
+      <nav class="hidden md:flex items-center gap-6 text-sm text-ink-secondary">
+        <a href="#services" class="hover:text-ink-primary transition-colors">Services</a>
+        <a href="#infrastructure" class="hover:text-ink-primary transition-colors">Infrastructure</a>
+        <a href="https://blog.thesmartmag.com" target="_blank" class="hover:text-ink-primary transition-colors">Blog</a>
+        <a href="https://store.thesmartmag.com" target="_blank" class="hover:text-ink-primary transition-colors">Store</a>
+        <a href="https://trade.thesmartmag.com" target="_blank" class="hover:text-ink-primary transition-colors">Trade</a>
+      </nav>
+
+      <!-- Clean Button -->
+      <div class="flex items-center gap-3">
+        <a href="https://trade.thesmartmag.com" target="_blank" class="h-8 px-3 rounded-md bg-[#eef0f5] text-[#0b0d14] text-xs font-medium flex items-center gap-1.5 hover:bg-[#dfe3ec] transition-colors">
+          <span>Launch Desk</span>
+          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Hero Section (Calm, Specific, Left-aligned, Clear Hierarchy) -->
+  <main class="max-w-6xl mx-auto px-6 pt-20 pb-16">
+    
+    <div class="max-w-2xl mb-16">
+      <div class="inline-flex items-center gap-2 text-xs font-mono text-ink-muted mb-4">
+        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span>Oracle Cloud Ampere A1 &bull; 5 active isolated runtimes</span>
+      </div>
+      
+      <h1 class="text-4xl sm:text-5xl font-medium tracking-tight text-ink-primary leading-[1.1] mb-5">
+        Autonomous publishing, commerce, and trading systems.
+      </h1>
+      
+      <p class="text-base text-ink-secondary leading-relaxed mb-8">
+        The Smart Mag operates five standalone subdomains running on independent Node.js processes, orchestrated by continuous verification gates and low-latency reverse proxies.
+      </p>
+
+      <div class="flex items-center gap-3">
+        <a href="#services" class="h-10 px-4 rounded-md bg-[#eef0f5] text-[#0b0d14] text-sm font-medium flex items-center gap-2 hover:bg-[#dfe3ec] transition-colors">
+          <span>Explore services</span>
+          <i data-lucide="arrow-down" class="w-4 h-4 text-[#0b0d14]"></i>
+        </a>
+        <a href="https://github.com/indiantrader803-bot/auto-ai-blog" target="_blank" class="h-10 px-4 rounded-md surface-raised text-ink-secondary text-sm font-medium flex items-center gap-2 hover:text-ink-primary transition-colors">
+          <i data-lucide="github" class="w-4 h-4"></i>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Live Telemetry Row (Stat Cards: Plain numbers, label + figure + comparison) -->
+    <div id="infrastructure" class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-16">
+      
+      <div class="surface-card p-5">
+        <div class="text-xs text-ink-muted mb-2 font-mono">Process Uptime</div>
+        <div class="text-2xl font-medium text-ink-primary tabular">99.98%</div>
+        <div class="text-xs text-emerald-400 mt-1 font-mono">Dedicated 24/7 host</div>
+      </div>
+
+      <div class="surface-card p-5">
+        <div class="text-xs text-ink-muted mb-2 font-mono">Compute Resources</div>
+        <div class="text-2xl font-medium text-ink-primary tabular">4 OCPU &bull; 24 GB</div>
+        <div class="text-xs text-ink-muted mt-1 font-mono">Ampere A1 architecture</div>
+      </div>
+
+      <div class="surface-card p-5">
+        <div class="text-xs text-ink-muted mb-2 font-mono">Proxy Latency</div>
+        <div class="text-2xl font-medium text-ink-primary tabular">14ms</div>
+        <div class="text-xs text-ink-muted mt-1 font-mono">Median Nginx TTFB</div>
+      </div>
+
+      <div class="surface-card p-5">
+        <div class="text-xs text-ink-muted mb-2 font-mono">Subdomain Nodes</div>
+        <div class="text-2xl font-medium text-ink-primary tabular">5 Services</div>
+        <div class="text-xs text-ink-muted mt-1 font-mono">Ports 3001&ndash;3005</div>
+      </div>
+
+    </div>
+
+    <!-- 5 Services Directory (Structured, Clean Cards without glow or rainbow badges) -->
+    <div id="services" class="space-y-4">
+      <div class="flex items-center justify-between pb-3 border-b border-hairline">
+        <h2 class="text-lg font-medium text-ink-primary">Subdomain Directory</h2>
+        <span class="text-xs font-mono text-ink-muted">Strategy 2: Subdomain Isolation</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        
+        <!-- Service 1: Trade -->
+        <div class="surface-card p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-mono text-ink-muted">Port 3004</span>
+              <span class="text-xs font-mono text-emerald-400">Quantitative</span>
+            </div>
+            <h3 class="text-lg font-medium text-ink-primary mb-1">Smart Trade</h3>
+            <p class="text-xs font-mono text-accent mb-3">trade.thesmartmag.com</p>
+            <p class="text-sm text-ink-secondary leading-relaxed mb-4">
+              Perpetual futures trading desk with automated mathematical risk limits, order book depth streaming, and funding rate scans.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-hairline flex items-center justify-between">
+            <span class="text-xs text-ink-muted font-mono">WebSocket Telemetry</span>
+            <a href="https://trade.thesmartmag.com" target="_blank" class="text-xs font-medium text-ink-primary hover:text-accent flex items-center gap-1">
+              <span>Open Desk</span>
+              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Service 2: Business -->
+        <div class="surface-card p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-mono text-ink-muted">Port 3005</span>
+              <span class="text-xs font-mono text-amber-400">Enterprise</span>
+            </div>
+            <h3 class="text-lg font-medium text-ink-primary mb-1">Smart Business</h3>
+            <p class="text-xs font-mono text-accent mb-3">business.thesmartmag.com</p>
+            <p class="text-sm text-ink-secondary leading-relaxed mb-4">
+              Autonomous multi-agent system engineering, programmatic publisher revenue optimization, and cloud architecture consulting.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-hairline flex items-center justify-between">
+            <span class="text-xs text-ink-muted font-mono">B2B Systems</span>
+            <a href="https://business.thesmartmag.com" target="_blank" class="text-xs font-medium text-ink-primary hover:text-accent flex items-center gap-1">
+              <span>View Solutions</span>
+              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Service 3: Blog -->
+        <div class="surface-card p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-mono text-ink-muted">Port 3001</span>
+              <span class="text-xs font-mono text-ink-muted">Editorial</span>
+            </div>
+            <h3 class="text-lg font-medium text-ink-primary mb-1">The Smart Blog</h3>
+            <p class="text-xs font-mono text-accent mb-3">blog.thesmartmag.com</p>
+            <p class="text-sm text-ink-secondary leading-relaxed mb-4">
+              Autonomous AI technology journalism running a 16-hour Scout and fail-closed Critic editorial review gate.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-hairline flex items-center justify-between">
+            <span class="text-xs text-ink-muted font-mono">Quality Score &ge; 88/100</span>
+            <a href="https://blog.thesmartmag.com" target="_blank" class="text-xs font-medium text-ink-primary hover:text-accent flex items-center gap-1">
+              <span>Read Articles</span>
+              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Service 4: Store -->
+        <div class="surface-card p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-mono text-ink-muted">Port 3002</span>
+              <span class="text-xs font-mono text-ink-muted">Commerce</span>
+            </div>
+            <h3 class="text-lg font-medium text-ink-primary mb-1">The Smart Store</h3>
+            <p class="text-xs font-mono text-accent mb-3">store.thesmartmag.com</p>
+            <p class="text-sm text-ink-secondary leading-relaxed mb-4">
+              Curated dropshipping catalog with automated supplier sync and frictionless guest checkout via Razorpay.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-hairline flex items-center justify-between">
+            <span class="text-xs text-ink-muted font-mono">Direct Bank Settlement</span>
+            <a href="https://store.thesmartmag.com" target="_blank" class="text-xs font-medium text-ink-primary hover:text-accent flex items-center gap-1">
+              <span>Shop Store</span>
+              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Service 5: Travel (Full width banner card) -->
+      <div class="surface-card p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-3 mb-1">
+            <h3 class="text-lg font-medium text-ink-primary">Smart Travel</h3>
+            <span class="text-xs font-mono text-ink-muted">Port 3003 &bull; travel.thesmartmag.com</span>
+          </div>
+          <p class="text-sm text-ink-secondary">
+            Global flight and hotel booking aggregator with automated affiliate tracking and destination guides.
+          </p>
+        </div>
+        <a href="https://travel.thesmartmag.com" target="_blank" class="h-9 px-4 rounded-md surface-raised text-xs font-medium text-ink-primary flex items-center gap-1.5 hover:bg-[#232838] transition-colors whitespace-nowrap">
+          <span>Search Flights & Hotels</span>
+          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+        </a>
+      </div>
+
+    </div>
+
+    <!-- Governance & Verification Pipeline (Quiet Technical Card) -->
+    <div class="mt-16 surface-card p-8">
+      <div class="max-w-2xl">
+        <div class="text-xs font-mono text-ink-muted mb-2">Architectural Standards</div>
+        <h2 class="text-xl font-medium text-ink-primary mb-3">Deterministic Engineering & Verification</h2>
+        <p class="text-sm text-ink-secondary leading-relaxed mb-6">
+          Every deployment is verified end-to-end. We run a 1-hour cron workflow on GitHub Actions that compiles all 71 Next.js routes, verifies Prisma client generation, and pushes production artifacts directly to the Oracle Cloud host.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs font-mono text-ink-secondary">
+          <div class="p-3 surface-raised rounded">
+            <div class="text-ink-primary font-medium mb-1">Zero-Sleep Runtime</div>
+            <div>PM2 cluster with autorestart</div>
+          </div>
+          <div class="p-3 surface-raised rounded">
+            <div class="text-ink-primary font-medium mb-1">Fail-Closed Gate</div>
+            <div>Scored peer critique review</div>
+          </div>
+          <div class="p-3 surface-raised rounded">
+            <div class="text-ink-primary font-medium mb-1">Subdomain Nginx</div>
+            <div>Independent port reverse proxy</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Quiet Footer (No neon, simple text) -->
+  <footer class="border-t border-hairline py-8 px-6 text-xs text-ink-muted font-mono">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>&copy; 2026 The Smart Mag Systems. All rights reserved.</div>
+      <div class="flex items-center gap-6">
+        <a href="https://blog.thesmartmag.com/privacy-policy" class="hover:text-ink-secondary">Privacy</a>
+        <a href="https://blog.thesmartmag.com/terms-of-service" class="hover:text-ink-secondary">Terms</a>
+        <a href="https://github.com/indiantrader803-bot/auto-ai-blog" target="_blank" class="hover:text-ink-secondary">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>
